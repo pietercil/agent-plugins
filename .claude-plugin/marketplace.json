@@ -19,6 +19,12 @@
       "source": "./plugins/ship-of-theseus",
       "description": "Keeps a project's documentation true as the code changes: distills each Change into the Living Docs, flags Doc Drift, and maintains release notes.",
       "category": "documentation"
+    },
+    {
+      "name": "codebase-modernization",
+      "source": "./plugins/codebase-modernization",
+      "description": "Modernizes a legacy codebase one vertical Slice at a time, building the documentation as it goes.",
+      "category": "engineering"
     }
   ]
 }
