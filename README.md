@@ -36,7 +36,7 @@ A Stop hook asks Claude to run `check` once when production code changed without
 
 ### codebase-modernization
 
-Modernizes a legacy codebase one vertical Slice at a time and builds the documentation as it goes. Depends on `ship-of-theseus` and `mattpocock-skills`. Early: `setup`, `map`, `mise-en-place`, `characterize` and `refactor` exist so far; run `/codebase-modernization:setup` once per project, then `/codebase-modernization:map`.
+Modernizes a legacy codebase one vertical Slice at a time and builds the documentation as it goes. Depends on `ship-of-theseus` and `mattpocock-skills`. Run `/codebase-modernization:setup` once per project, then `/codebase-modernization:map`.
 
 | Skill | Purpose |
 | --- | --- |
@@ -45,6 +45,9 @@ Modernizes a legacy codebase one vertical Slice at a time and builds the documen
 | `mise-en-place` | Pick one vertical Slice to refactor next: interview, Slice Register row, dossier, Spec seed. |
 | `characterize` | Pin current behaviour of one Slice: Seams, Characterization Tests, business rules with evidence levels. The safety gate before `refactor`. |
 | `refactor` | Refactor one characterized Slice toward the Target Profile in small steps, tests green; hands over to `ship-of-theseus:distill`. |
+| `audit` | Optional performance or security audit of a Context or Slice; findings recorded, nothing fixed. |
+| `status` | Progress, blockers and open questions from the Slice Register. |
+| `evolve` | Skeleton: research a technology evolution, update the Target Profile, record an ADR; you then run `to-spec` and `to-tickets`. |
 
 ## Develop
 
