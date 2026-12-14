@@ -1,0 +1,62 @@
+name: Website
+
+# Builds website/ on every relevant pull request and publishes it to GitHub Pages from main.
+# One-time repository setting: Settings > Pages > Source = "GitHub Actions".
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'website/**'
+      - 'plugins/**/skills/**/SKILL.md'
+      - 'GLOSSARY.md'
+      - '.github/workflows/pages.yml'
+  pull_request:
+    paths:
+      - 'website/**'
+      - 'plugins/**/skills/**/SKILL.md'
+      - 'GLOSSARY.md'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: website/package-lock.json
+      - name: Install
+        working-directory: website
+        run: npm ci
+      - name: Build (generates the content pages from SKILL.md and GLOSSARY.md first)
+        working-directory: website
+        run: npm run build
+      - name: Upload Pages artifact
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: website/dist
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

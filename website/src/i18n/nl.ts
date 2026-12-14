@@ -35,7 +35,7 @@ export const nl = {
       name: 'ship-of-theseus',
       tagline: 'Houdt de documentatie waar terwijl de code verandert.',
       intro: 'Het schip van Theseus wordt plank voor plank vervangen en blijft hetzelfde schip. Je code ook. Deze plugin zorgt dat de Living Docs mee veranderen, in dezelfde PR als de code, zodat een reviewer beide samen ziet.',
-      forWho: 'Voor teams die hun documentatie als Markdown in de repository houden en die niet laat verouderen.',
+      forWho: 'Voor teams die hun documentatie als Markdown in de repository houden en die niet willen laten verouderen.',
       hookTitle: 'Stop-hook',
       hookBody: 'Een Stop-hook vraagt Claude om één keer `check` te draaien als productiecode veranderde zonder dat er een doc meeveranderde. Zonder `setup` blijft de hook stil.',
       v01: { title: 'Versie 0.1 (beschikbaar)', items: ['setup, distill, document, check en release-notes', 'Doc Drift-melding via de Stop-hook', 'Change Fragments voor release-notes'] },
