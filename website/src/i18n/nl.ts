@@ -29,7 +29,7 @@ export const nl = {
     flowCta: 'Open de flow',
     glossaryCta: 'Bekijk de begrippen',
   },
-  status: { available: 'Beschikbaar', planned: 'Gepland' },
+  status: { available: 'Beschikbaar', planned: 'Gepland', early: 'Vroeg' },
   plugins: {
     ship: {
       name: 'ship-of-theseus',
@@ -39,15 +39,15 @@ export const nl = {
       hookTitle: 'Stop-hook',
       hookBody: 'Een Stop-hook vraagt Claude om één keer `check` te draaien als productiecode veranderde zonder dat er een doc meeveranderde. Zonder `setup` blijft de hook stil.',
       v01: { title: 'Versie 0.1 (beschikbaar)', items: ['setup, distill, document, check en release-notes', 'Doc Drift-melding via de Stop-hook', 'Change Fragments voor release-notes'] },
-      v02: { title: 'Versie 0.2 (gepland)', items: ['Bewijsniveau per bewering: getest, gelezen, afgeleid of te bevestigen', 'Een verifier-agent die beweringen tegen de code toetst', 'adopt: bestaande documentatie inventariseren, verifiëren en centraliseren', 'prune-archive: gearchiveerde documenten opruimen, jij beslist per document', 'Een gegenereerde .dbml als datamodel-Reference'] },
+      v02: { title: 'Versie 0.2 (beschikbaar)', items: ['Bewijsniveau per bewering: getest, gelezen, afgeleid of te bevestigen', 'Een verifier-agent die beweringen tegen de code toetst', 'adopt: bestaande documentatie inventariseren, verifiëren en centraliseren', 'prune-archive: gearchiveerde documenten opruimen, jij beslist per document', 'Een gegenereerde .dbml als datamodel-Reference'] },
     },
     cm: {
       name: 'codebase-modernization',
       tagline: 'Moderniseer een bestaande codebase in kleine, bewezen stappen.',
       intro: 'Je pakt één verticale Slice tegelijk: eerst begrijpen, dan een vangnet van Characterization Tests bouwen, dan pas herschrijven. Alles wat je leert gaat terug in de Map en de Living Docs.',
       forWho: 'Voor teams die een codebase erven of ontgroeien en die niet in één keer willen herschrijven.',
-      plannedNote: 'Deze plugin is nog niet gebouwd. De pagina beschrijft het plan; skills en volgorde kunnen nog veranderen.',
-      v01: { title: 'Eerste versie (gepland)', items: ['Een hoofdlijn van setup tot distill, met een poort na characterize', 'Zijlijnen voor audit, evolve en status', 'Map, Slice Register en Open Questions als vaste artefacten'] },
+      plannedNote: 'Vroege versie: alle skills bestaan, maar geen enkele is al bewezen op een echt project. Skills en volgorde kunnen nog veranderen.',
+      v01: { title: 'Eerste versie (vroeg)', items: ['Een hoofdlijn van setup tot distill, met een poort na characterize', 'Zijlijnen voor audit, evolve en status', 'Map, Slice Register en Open Questions als vaste artefacten'] },
     },
   },
   pluginPage: {
@@ -62,7 +62,7 @@ export const nl = {
     lead: 'Elke plugin volgt een levenscyclus. Zoek je stap en gebruik de skill die erbij hoort.',
     tabShip: 'ship-of-theseus',
     tabCm: 'codebase-modernization',
-    plannedBanner: 'Gepland: deze plugin bestaat nog niet.',
+    plannedBanner: 'Vroeg: gebouwd, nog niet bewezen op een echt project.',
     when: 'Wanneer gebruik je dit',
     output: 'Wat levert het op',
     example: 'Voorbeeld: Acme Orders',
@@ -101,7 +101,7 @@ export const nl = {
   },
   concepts: {
     title: 'Begrippen van codebase-modernization',
-    lead: 'Deze begrippen horen bij de geplande plugin en kunnen nog veranderen.',
+    lead: 'Deze begrippen horen bij de vroege plugin en kunnen nog veranderen.',
     items: [
       { term: 'Map', def: 'Overzicht van de bestaande codebase, opgedeeld in Contexts.' },
       { term: 'Context', def: 'Een afgebakend deel van de codebase met een eigen taal en grenzen.' },

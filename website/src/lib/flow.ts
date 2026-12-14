@@ -24,19 +24,19 @@ export const flows: Record<PluginKey, FlowStep[]> = {
     { id: 'release', accent: 3, kind: 'main', skills: [{ name: 'release-notes', plugin: 'ship' }] },
   ],
   cm: [
-    { id: 'setup', accent: 0, kind: 'main', planned: true, skills: [{ name: 'setup', plugin: 'cm' }] },
-    { id: 'map', accent: 1, kind: 'main', planned: true, skills: [{ name: 'map', plugin: 'cm' }] },
-    { id: 'mise', accent: 2, kind: 'main', planned: true, skills: [{ name: 'mise-en-place', plugin: 'cm' }] },
-    { id: 'characterize', accent: 3, kind: 'main', gate: true, planned: true, skills: [{ name: 'characterize', plugin: 'cm' }] },
-    { id: 'refactor', accent: 4, kind: 'main', planned: true, skills: [{ name: 'refactor', plugin: 'cm' }] },
+    { id: 'setup', accent: 0, kind: 'main', skills: [{ name: 'setup', plugin: 'cm' }] },
+    { id: 'map', accent: 1, kind: 'main', skills: [{ name: 'map', plugin: 'cm' }] },
+    { id: 'mise', accent: 2, kind: 'main', skills: [{ name: 'mise-en-place', plugin: 'cm' }] },
+    { id: 'characterize', accent: 3, kind: 'main', gate: true, skills: [{ name: 'characterize', plugin: 'cm' }] },
+    { id: 'refactor', accent: 4, kind: 'main', skills: [{ name: 'refactor', plugin: 'cm' }] },
     { id: 'distill', accent: 5, kind: 'main', skills: [{ name: 'distill', plugin: 'ship' }] },
-    { id: 'audit', accent: 2, kind: 'side', optional: true, planned: true, skills: [{ name: 'audit', plugin: 'cm' }] },
+    { id: 'audit', accent: 2, kind: 'side', optional: true, skills: [{ name: 'audit', plugin: 'cm' }] },
     {
-      id: 'evolve', accent: 3, kind: 'side', optional: true, planned: true,
+      id: 'evolve', accent: 3, kind: 'side', optional: true,
       skills: [{ name: 'evolve', plugin: 'cm' }],
       followUps: [{ name: 'to-spec', ext: true }, { name: 'to-tickets', ext: true }],
     },
-    { id: 'status', accent: 5, kind: 'side', optional: true, planned: true, skills: [{ name: 'status', plugin: 'cm' }] },
+    { id: 'status', accent: 5, kind: 'side', optional: true, skills: [{ name: 'status', plugin: 'cm' }] },
   ],
 };
 
