@@ -32,6 +32,10 @@ h2{font-family:var(--m);font-size:13px;color:var(--dim);margin:20px 0 6px}
 svg.graph{width:100%;height:auto;background:var(--panel);border:1px solid var(--line);border-radius:4px}
 svg.graph text{fill:var(--fg);font:12px var(--f)}svg.graph .e{stroke:var(--dim);stroke-width:1.4;fill:none;opacity:.7}
 .empty{color:var(--dim);padding:24px 0}
+.tbl{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--c,var(--brand));border-radius:4px;padding:6px 10px;margin:6px 0;font:13px var(--m)}
+.tbl b{font-family:var(--f);font-size:14px}.tbl .col{display:flex;gap:8px;justify-content:space-between}.tbl .t{color:var(--dim)}.tbl .k{color:var(--brand)}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr));gap:0 12px;align-items:start}
+input.q{width:100%;font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:4px;background:var(--panel);color:var(--fg);margin:6px 0}
 </style></head><body>
 <header><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="4" fill="#eca900"/><path d="M6 20h20l-3 6H9zM15 6v12l8-3z" fill="#222"/></svg>
 <h1>Review Bundle <small id="gen"></small></h1><button class="primary" id="export">Export verdicts.json</button></header>
@@ -41,9 +45,9 @@ svg.graph text{fill:var(--fg);font:12px var(--f)}svg.graph .e{stroke:var(--dim);
 const D=JSON.parse(document.getElementById('data').textContent);
 const V={};            // verdicts by id
 const off=new Set();   // hidden evidence levels
-let tab=(TABK=>TABK.includes(location.hash.slice(1))?location.hash.slice(1):'map')(['map','questions','slices','evidence']);
+let tab=(TABK=>TABK.includes(location.hash.slice(1))?location.hash.slice(1):'map')(['map','data','questions','slices','evidence']);
 const LV=['tested','read','inferred','to-confirm','untagged'];
-const TABS=[['map','Map',D.contexts.length],['questions','Open Questions',D.questions.length],['slices','Slices',D.slices.length],['evidence','Evidence map',D.evidence.length]];
+const TABS=[['map','Map',D.contexts.length],['data','Data map',D.dbml.tables.length],['questions','Open Questions',D.questions.length],['slices','Slices',D.slices.length],['evidence','Evidence map',D.evidence.length]];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const slot=id=>V[id]=V[id]||{};
 const view=document.getElementById('view');
@@ -75,6 +79,21 @@ function renderMap(){
   d.innerHTML='<div class="top"><span class="lvl">'+esc(c.risk||'risk ?')+'</span><span class="st"><b>'+esc(c.name)+'</b> — '+esc(c.purpose)+'</span></div><div class="meta">'+Math.round(c.size)+' lines · depends on: '+esc(c.deps.join(', ')||'none')+(c.entry?' · entry: '+esc(c.entry):'')+'</div>'+controls(c.id,'correction');
   wire(d,c.id);view.appendChild(d)})}
 
+let dq='';
+function renderData(){
+ const B=D.dbml;if(!B.tables.length){view.innerHTML='<p class="empty">No data model found. Run /ship-of-theseus:document for the Reference, or generate the .dbml first.</p>';return}
+ const owners=[...new Set(B.tables.map(t=>t.owner).filter(Boolean))],pal=['var(--read)','var(--inferred)','var(--tested)','var(--to-confirm)','var(--untagged)'];
+ const oc=o=>o?pal[owners.indexOf(o)%pal.length]:'var(--line)';
+ view.innerHTML='<p class="meta">'+(D.dbmlSource?'Source: '+esc(D.dbmlSource)+' · ':'')+B.tables.length+' tables, '+B.refs.length+' relations. Rendered locally from the .dbml.</p><input class="q" id="dq" placeholder="filter tables or columns" value="'+esc(dq)+'"><div class="bar">'+owners.map(o=>'<span class="chip" style="--c:'+oc(o)+'">'+esc(o)+'</span>').join('')+'</div><div class="tgrid" id="tg"></div>';
+ const g=document.getElementById('tg'),qs=dq.toLowerCase();
+ document.getElementById('dq').oninput=e=>{dq=e.target.value;renderData();const i=document.getElementById('dq');i.focus();i.setSelectionRange(dq.length,dq.length)};
+ B.tables.filter(t=>!qs||t.name.toLowerCase().includes(qs)||t.columns.some(c=>c.name.toLowerCase().includes(qs))).forEach(t=>{
+  const out=B.refs.filter(r=>r.from===t.name),inn=B.refs.filter(r=>r.to===t.name),v=V[t.id]||{},d=document.createElement('div');
+  d.className='tbl item '+(v.verdict||'');d.style.setProperty('--c',oc(t.owner));
+  d.innerHTML='<b>'+esc(t.name)+'</b>'+(t.owner?' <span class="t">· '+esc(t.owner)+'</span>':'')+t.columns.map(c=>'<div class="col"><span>'+(c.pk?'<span class="k">pk</span> ':'')+esc(c.name)+'</span><span class="t">'+esc(c.type)+(c.notnull?' · not null':'')+(c.unique?' · unique':'')+'</span></div>').join('')+
+   (out.length||inn.length?'<div class="meta">'+out.map(r=>'→ '+esc(r.to)+' ('+esc(r.fromCol)+')').concat(inn.map(r=>'← '+esc(r.from)+' ('+esc(r.toCol)+')')).join('<br>')+'</div>':'')+controls(t.id,'correction');
+  wire(d,t.id);g.appendChild(d)})}
+
 function renderQuestions(){
  const Q=D.questions;if(!Q.length){view.innerHTML='<p class="empty">No Open Questions recorded.</p>';return}
  view.innerHTML='<div class="cols"><div class="col" id="qo"><h3>Open</h3></div><div class="col" id="qa"><h3>Answered</h3></div></div>';
@@ -97,12 +116,13 @@ function renderEvidence(){
   d.innerHTML='<div class="top"><span class="lvl">'+i.level+'</span><span class="st">'+esc(i.statement)+'</span><small>:'+i.line+'</small></div><div class="meta refs">'+(i.refs.length?esc(i.refs.join('  ·  ')):'no code reference')+'</div>'+controls(i.id,'answer / correction');
   wire(d,i.id);l.appendChild(d)})}
 
-function render(){tabs();({map:renderMap,questions:renderQuestions,slices:renderSlices,evidence:renderEvidence})[tab]()}
+function render(){tabs();({map:renderMap,data:renderData,questions:renderQuestions,slices:renderSlices,evidence:renderEvidence})[tab]()}
 
 document.getElementById('export').onclick=()=>{
  const out={format:'review-verdicts/2',generated:D.generated,verdicts:[]};
  const add=(view,id,rec)=>{const v=V[id];if(v&&(v.verdict||v.answer))out.verdicts.push(Object.assign({view,verdict:v.verdict||null,answer:v.answer||null},rec))};
  D.contexts.forEach(c=>add('map',c.id,{doc:c.id.split(':')[0],line:c.line,context:c.name}));
+ D.dbml.tables.forEach(t=>add('data-map',t.id,{doc:'data-model.dbml',table:t.name}));
  D.questions.forEach(q=>add('open-questions',q.id,{doc:q.id.split(':')[0],line:+q.id.split(':').pop(),number:q.n,question:q.question}));
  D.evidence.forEach(i=>add('evidence-map',i.id,{doc:i.doc,line:i.line,statement:i.statement,level:i.level}));
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(out,null,2)],{type:'application/json'}));a.download='verdicts.json';a.click()};

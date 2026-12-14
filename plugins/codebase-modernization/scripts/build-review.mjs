@@ -98,8 +98,49 @@ if (st) {
   }
 }
 
-const data = JSON.stringify({ generated: new Date().toISOString().slice(0, 10), evidence, contexts, questions, slices }).replace(/</g, '\\u003c');
+// Data map: a small local DBML reader (tables, columns, refs, owner notes). No third-party service.
+function parseDbml(text) {
+  const clean = text.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '').replace(/([^:])\/\/.*$/gm, '$1');
+  const unq = (s) => s.replace(/^"|"$/g, '');
+  const ID = String.raw`(?:"[^"]+"|\w+)(?:\.(?:"[^"]+"|\w+))*`;
+  const parts = (x) => x.match(/"[^"]+"|\w+/g).map(unq);
+  const tablesOut = [], refs = [];
+  const ref = (a, op, b, kind) => {
+    const [ft, ...fc] = unq(a).split('.').reverse().reverse(); // schema.table.col or table.col
+    const split = (x) => { const p = parts(x); const col = p.pop(); return [p.join('.'), col]; };
+    const [t1, c1] = split(a), [t2, c2] = split(b);
+    refs.push({ from: t1, fromCol: c1, to: t2, toCol: c2, op });
+  };
+  for (const m of clean.matchAll(/Table\s+("[^"]+"|[\w.]+)(?:\s+as\s+\w+)?\s*(?:\[[^\]]*\])?\s*\{([\s\S]*?)\n\s*\}/g)) {
+    const name = unq(m[1]), cols = [];
+    let owner = '', note = '';
+    for (const raw of m[2].split('\n')) {
+      const l = raw.trim();
+      if (!l) continue;
+      const tn = l.match(/^Note\s*:\s*['"](.*)['"]$/i);
+      if (tn) { note = tn[1]; const o = note.match(/owner:\s*([\w .-]+)/i); if (o) owner = o[1].trim(); continue; }
+      if (/^(indexes|Note)\b/i.test(l) || /^[}\]]/.test(l) || /^\(/.test(l)) continue;
+      const c = l.match(/^("[^"]+"|[\w]+)\s+([^\s\[]+(?:\([^)]*\))?)\s*(?:\[(.*)\])?/);
+      if (!c) continue;
+      const set = (c[3] || '').toLowerCase();
+      const col = { name: unq(c[1]), type: c[2], pk: /\bpk\b|primary key/.test(set), notnull: /not null/.test(set), unique: /\bunique\b/.test(set) };
+      const r = (c[3] || '').match(new RegExp(String.raw`ref\s*:\s*([<>-])\s*(` + ID + ')', 'i'));
+      if (r) { const p = parts(r[2]); const tc = p.pop(); refs.push({ from: name, fromCol: col.name, to: p.join('.'), toCol: tc, op: r[1] }); }
+      cols.push(col);
+    }
+    tablesOut.push({ id: `table:${name}`, name, owner, note, columns: cols });
+  }
+  for (const m of clean.matchAll(new RegExp(String.raw`Ref(?:\s+\w+)?\s*:\s*(` + ID + String.raw`)\s*([<>-])\s*(` + ID + ')', 'g'))) ref(m[1], m[2], m[3]);
+  for (const m of clean.matchAll(new RegExp(String.raw`Ref(?:\s+\w+)?\s*\{\s*(` + ID + String.raw`)\s*([<>-])\s*(` + ID + ')', 'g'))) ref(m[1], m[2], m[3]);
+  return { tables: tablesOut, refs };
+}
+const dbmlRel = opt('--dbml', 'docs/reference/data-model.dbml');
+const dbmlText = read(dbmlRel);
+const dbml = dbmlText ? parseDbml(dbmlText) : { tables: [], refs: [] };
+const dbmlSource = dbmlText ? (dbmlText.match(/^\s*\/\/\s*source:\s*(.*)$/m) || [])[1] || '' : '';
+
+const data = JSON.stringify({ generated: new Date().toISOString().slice(0, 10), evidence, contexts, questions, slices, dbml, dbmlSource }).replace(/</g, '\\u003c');
 const template = readFileSync(new URL('./review.template.html', import.meta.url), 'utf8');
 mkdirSync(dirname(out), { recursive: true });
 writeFileSync(out, template.replace('__DATA__', () => data));
-console.log(`${relative(root, out)}: ${evidence.length} statements, ${contexts.length} contexts, ${questions.length} questions, ${slices.length} slices`);
+console.log(`${relative(root, out)}: ${evidence.length} statements, ${contexts.length} contexts, ${questions.length} questions, ${slices.length} slices, ${dbml.tables.length} tables, ${dbml.refs.length} refs`);
