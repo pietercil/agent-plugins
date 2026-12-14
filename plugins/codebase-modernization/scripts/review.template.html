@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Review Bundle</title>
+<style>
+:root{--brand:#eca900;--bg:#f8f8f8;--panel:#fff;--line:#d9d9d9;--fg:#222;--dim:#545454;--ok:#4f7a45;--bad:#c73434;
+--tested:#4f7a45;--read:#3b5c9e;--inferred:#9a6e00;--to-confirm:#c73434;--untagged:#6b6b6b;
+--low:#4f7a45;--medium:#9a6e00;--high:#c73434;--unknown:#6b6b6b;
+--f:"Manrope","Segoe UI",system-ui,sans-serif;--m:"JetBrains Mono",ui-monospace,Consolas,monospace}
+@media(prefers-color-scheme:dark){:root{--bg:#1c1c1c;--panel:#262626;--line:#404040;--fg:#f3f3f3;--dim:#c4c4c4;--ok:#8fbf82;--bad:#ff6b6b;
+--tested:#8fbf82;--read:#86a6e8;--inferred:#eca900;--to-confirm:#ff6b6b;--untagged:#9a9a9a;--low:#8fbf82;--medium:#eca900;--high:#ff6b6b;--unknown:#9a9a9a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 var(--f)}
+header{display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--panel);position:sticky;top:0;z-index:3;flex-wrap:wrap}
+header svg{width:28px;height:28px}h1{font-size:17px;margin:0;flex:1}h1 small{font-weight:400;color:var(--dim)}
+button{font:inherit;border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:4px;padding:4px 10px;cursor:pointer}
+button.primary{background:var(--brand);border-color:var(--brand);color:#222;font-weight:600}
+nav{display:flex;gap:4px;padding:8px 16px 0;border-bottom:1px solid var(--line);background:var(--panel);flex-wrap:wrap}
+nav button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none}nav button.on{border-bottom-color:var(--brand);font-weight:600}
+nav .n{color:var(--dim);font-size:12px}
+main{padding:12px 16px 48px;max-width:64rem;margin:0 auto}.bar{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.chip{border-left:4px solid var(--c)}.chip.off{opacity:.4}
+h2{font-family:var(--m);font-size:13px;color:var(--dim);margin:20px 0 6px}
+.item{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--c,var(--line));border-radius:4px;padding:8px 12px;margin:6px 0}
+.item.wrong{outline:2px solid var(--bad)}.item.ok{outline:2px solid var(--ok)}
+.top{display:flex;gap:8px;align-items:baseline}.lvl{font:600 11px var(--m);color:var(--c);text-transform:uppercase;white-space:nowrap}
+.st{flex:1}.meta{font:12px var(--m);color:var(--dim);margin-top:2px}.refs{display:none;word-break:break-all}
+.item:hover .refs,.item:focus-within .refs{display:block}
+.act{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap;align-items:center}
+.act input{flex:1;min-width:12rem;font:inherit;padding:4px 8px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--fg)}
+.act button.sel{background:var(--fg);color:var(--bg)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:10px}.col h3{font:600 12px var(--m);color:var(--dim);margin:0 0 6px;text-transform:uppercase}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:6px 10px;margin:6px 0;font-size:14px}
+svg.graph{width:100%;height:auto;background:var(--panel);border:1px solid var(--line);border-radius:4px}
+svg.graph text{fill:var(--fg);font:12px var(--f)}svg.graph .e{stroke:var(--dim);stroke-width:1.4;fill:none;opacity:.7}
+.empty{color:var(--dim);padding:24px 0}
+</style></head><body>
+<header><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="4" fill="#eca900"/><path d="M6 20h20l-3 6H9zM15 6v12l8-3z" fill="#222"/></svg>
+<h1>Review Bundle <small id="gen"></small></h1><button class="primary" id="export">Export verdicts.json</button></header>
+<nav id="tabs"></nav><main id="view"></main>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent);
+const V={};            // verdicts by id
+const off=new Set();   // hidden evidence levels
+let tab=(TABK=>TABK.includes(location.hash.slice(1))?location.hash.slice(1):'map')(['map','questions','slices','evidence']);
+const LV=['tested','read','inferred','to-confirm','untagged'];
+const TABS=[['map','Map',D.contexts.length],['questions','Open Questions',D.questions.length],['slices','Slices',D.slices.length],['evidence','Evidence map',D.evidence.length]];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const slot=id=>V[id]=V[id]||{};
+const view=document.getElementById('view');
+document.getElementById('gen').textContent='· generated '+D.generated;
+
+function tabs(){const n=document.getElementById('tabs');n.innerHTML='';
+ TABS.forEach(([k,l,c])=>{const b=document.createElement('button');b.className=k===tab?'on':'';b.innerHTML=l+' <span class="n">'+c+'</span>';b.onclick=()=>{tab=k;render()};n.appendChild(b)})}
+
+// ok / wrong / answer controls for one item; kind selects the verdict record shape
+function controls(id,placeholder){
+ const v=V[id]||{};
+ return '<div class="act"><button data-v="ok" class="'+(v.verdict==='ok'?'sel':'')+'">ok</button><button data-v="wrong" class="'+(v.verdict==='wrong'?'sel':'')+'">wrong</button><input placeholder="'+placeholder+'" value="'+esc(v.answer||'')+'"></div>'}
+function wire(el,id){
+ el.querySelectorAll('.act button').forEach(b=>b.onclick=()=>{const c=slot(id);c.verdict=c.verdict===b.dataset.v?undefined:b.dataset.v;render()});
+ const i=el.querySelector('.act input');if(i)i.onchange=e=>{slot(id).answer=e.target.value}}
+
+function renderMap(){
+ const C=D.contexts;if(!C.length){view.innerHTML='<p class="empty">No Contexts found in the Map. Run /codebase-modernization:map.</p>';return}
+ const W=900,H=560,cx=W/2,cy=H/2,R=Math.min(W,H)/2-90,max=Math.max(...C.map(c=>c.size),1);
+ const pos={};C.forEach((c,i)=>{const a=2*Math.PI*i/C.length-Math.PI/2;pos[c.name]={x:C.length===1?cx:cx+R*Math.cos(a),y:C.length===1?cy:cy+R*Math.sin(a),r:18+34*Math.sqrt(c.size/max)}});
+ let s='<svg class="graph" viewBox="0 0 '+W+' '+H+'"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--dim)"/></marker></defs>';
+ C.forEach(c=>c.deps.forEach(d=>{const a=pos[c.name],b=pos[d];if(!b)return;const dx=b.x-a.x,dy=b.y-a.y,l=Math.hypot(dx,dy)||1;
+  s+='<line class="e" x1="'+(a.x+dx/l*a.r)+'" y1="'+(a.y+dy/l*a.r)+'" x2="'+(b.x-dx/l*(b.r+4))+'" y2="'+(b.y-dy/l*(b.r+4))+'" marker-end="url(#ar)"/>'}));
+ C.forEach(c=>{const p=pos[c.name],k='var(--'+(['low','medium','high'].includes(c.risk)?c.risk:'unknown')+')',v=V[c.id]||{};
+  s+='<g><title>'+esc(c.name+' — '+c.purpose+' ('+Math.round(c.size)+' lines, risk '+(c.risk||'?')+')')+'</title><circle cx="'+p.x+'" cy="'+p.y+'" r="'+p.r+'" fill="'+k+'" fill-opacity=".25" stroke="'+(v.verdict==='wrong'?'var(--bad)':v.verdict==='ok'?'var(--ok)':k)+'" stroke-width="3"/><text x="'+p.x+'" y="'+(p.y+p.r+15)+'" text-anchor="middle">'+esc(c.name)+'</text></g>'});
+ s+='</svg><p class="meta">Circle size = lines of code, colour = risk (green low, amber medium, red high), arrow = depends on.</p><h2>Contexts</h2>';
+ view.innerHTML=s;
+ C.forEach(c=>{const d=document.createElement('div');d.className='item '+((V[c.id]||{}).verdict||'');d.style.setProperty('--c','var(--'+(['low','medium','high'].includes(c.risk)?c.risk:'unknown')+')');
+  d.innerHTML='<div class="top"><span class="lvl">'+esc(c.risk||'risk ?')+'</span><span class="st"><b>'+esc(c.name)+'</b> — '+esc(c.purpose)+'</span></div><div class="meta">'+Math.round(c.size)+' lines · depends on: '+esc(c.deps.join(', ')||'none')+(c.entry?' · entry: '+esc(c.entry):'')+'</div>'+controls(c.id,'correction');
+  wire(d,c.id);view.appendChild(d)})}
+
+function renderQuestions(){
+ const Q=D.questions;if(!Q.length){view.innerHTML='<p class="empty">No Open Questions recorded.</p>';return}
+ view.innerHTML='<div class="cols"><div class="col" id="qo"><h3>Open</h3></div><div class="col" id="qa"><h3>Answered</h3></div></div>';
+ Q.forEach(q=>{const v=V[q.id]||{},ans=v.answer||q.answer,d=document.createElement('div');d.className='item '+(v.verdict||'');
+  d.innerHTML='<div class="st">'+(q.n?'#'+esc(q.n)+' ':'')+esc(q.question)+'</div><div class="meta">'+esc([q.by&&'raised by '+q.by,q.where&&'matters at '+q.where,q.owner&&'owner '+q.owner].filter(Boolean).join(' · '))+'</div>'+
+   (q.answer&&!v.answer?'<div class="meta">answer on file: '+esc(q.answer)+'</div>':'')+controls(q.id,'your answer');
+  wire(d,q.id);document.getElementById(ans?'qa':'qo').appendChild(d)})}
+
+function renderSlices(){
+ const S=D.slices;if(!S.length){view.innerHTML='<p class="empty">No Slices registered yet. Run /codebase-modernization:mise-en-place.</p>';return}
+ const order=['candidate','shaped','characterized','refactored','distilled','done','parked'];
+ view.innerHTML='<div class="cols">'+order.map(s=>'<div class="col"><h3>'+s+' ('+S.filter(x=>x.status===s).length+')</h3>'+S.filter(x=>x.status===s).map(x=>'<div class="card"><b>'+esc(x.name)+'</b><div class="meta">'+esc(x.context+(x.spec?' · '+x.spec:''))+'</div></div>').join('')+'</div>').join('')+'</div>'}
+
+function renderEvidence(){
+ const E=D.evidence;if(!E.length){view.innerHTML='<p class="empty">No documents with statements found.</p>';return}
+ view.innerHTML='<div class="bar" id="f"></div><div id="l"></div>';const f=document.getElementById('f'),l=document.getElementById('l');
+ LV.forEach(k=>{const n=E.filter(i=>i.level===k).length;if(!n)return;const b=document.createElement('button');b.className='chip'+(off.has(k)?' off':'');b.style.setProperty('--c','var(--'+k+')');b.textContent=k+' '+n;b.onclick=()=>{off.has(k)?off.delete(k):off.add(k);render()};f.appendChild(b)});
+ let cur='';E.forEach(i=>{if(off.has(i.level))return;if(i.doc!==cur){cur=i.doc;const h=document.createElement('h2');h.textContent=cur;l.appendChild(h)}
+  const v=V[i.id]||{},d=document.createElement('div');d.className='item '+(v.verdict||'');d.style.setProperty('--c','var(--'+i.level+')');d.tabIndex=0;
+  d.innerHTML='<div class="top"><span class="lvl">'+i.level+'</span><span class="st">'+esc(i.statement)+'</span><small>:'+i.line+'</small></div><div class="meta refs">'+(i.refs.length?esc(i.refs.join('  ·  ')):'no code reference')+'</div>'+controls(i.id,'answer / correction');
+  wire(d,i.id);l.appendChild(d)})}
+
+function render(){tabs();({map:renderMap,questions:renderQuestions,slices:renderSlices,evidence:renderEvidence})[tab]()}
+
+document.getElementById('export').onclick=()=>{
+ const out={format:'review-verdicts/2',generated:D.generated,verdicts:[]};
+ const add=(view,id,rec)=>{const v=V[id];if(v&&(v.verdict||v.answer))out.verdicts.push(Object.assign({view,verdict:v.verdict||null,answer:v.answer||null},rec))};
+ D.contexts.forEach(c=>add('map',c.id,{doc:c.id.split(':')[0],line:c.line,context:c.name}));
+ D.questions.forEach(q=>add('open-questions',q.id,{doc:q.id.split(':')[0],line:+q.id.split(':').pop(),number:q.n,question:q.question}));
+ D.evidence.forEach(i=>add('evidence-map',i.id,{doc:i.doc,line:i.line,statement:i.statement,level:i.level}));
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(out,null,2)],{type:'application/json'}));a.download='verdicts.json';a.click()};
+render();
+</script></body></html>
