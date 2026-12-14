@@ -53,7 +53,7 @@ A statement no code can confirm, kept visible until a human answers it.
 _Avoid_: TODO, unknown
 
 **Review Bundle** (NL: reviewpakket):
-A self-contained offline page that shows findings for a human to mark as ok, wrong or answered, and that a skill reads back.
+A self-contained offline page set that supports a whole codebase modernization: how the codebase is built, where the gaps are, where it should go. A human marks each finding as ok, wrong or answered, and a skill reads the verdicts back.
 _Avoid_: Report, dashboard
 
 ### Living Doc types

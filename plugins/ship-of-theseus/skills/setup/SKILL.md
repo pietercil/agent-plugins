@@ -47,8 +47,6 @@ Edit whichever of `CLAUDE.md` / `AGENTS.md` exists; if neither does, ask which t
 Living Docs are kept true as part of every Change. Settings, locations and the Change-to-doc Matrix are in `docs/agents/documentation.md`. Before opening a PR, run `/ship-of-theseus:distill`. To check for Doc Drift at any time, run `/ship-of-theseus:check`.
 ```
 
-Propose adding `.modernization/review/` to `.gitignore` (Review Bundles are local and never committed); add it when the user agrees.
-
 Create only the doc folders for selected audiences; `document` writes the real docs on demand.
 
 ### 5. Report
