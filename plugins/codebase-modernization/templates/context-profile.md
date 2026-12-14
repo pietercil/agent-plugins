@@ -39,6 +39,13 @@ One deployable or build group. Written by `/codebase-modernization:map`; tag eve
 | Principle | State here | Gap |
 | --- | --- | --- |
 
+## Audit findings
+
+Written by `audit <module>`; each finding has a severity and an Evidence Level.
+
+| Module | Finding | Severity | Location | Evidence |
+| --- | --- | --- | --- | --- |
+
 ## Open Questions
 
 - {{question}}
