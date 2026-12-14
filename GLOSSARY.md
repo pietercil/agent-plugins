@@ -44,6 +44,18 @@ _Avoid_: Sync, migration, write-back
 A mismatch between the code and the Living Docs that describe it.
 _Avoid_: Stale docs, outdated docs
 
+**Evidence Level** (NL: bewijsniveau):
+How a statement in a Living Doc was confirmed: `tested`, `read`, `inferred` or `to-confirm`.
+_Avoid_: Confidence, certainty
+
+**Open Question** (NL: open vraag):
+A statement no code can confirm, kept visible until a human answers it.
+_Avoid_: TODO, unknown
+
+**Review Bundle** (NL: reviewpakket):
+A self-contained offline page that shows findings for a human to mark as ok, wrong or answered, and that a skill reads back.
+_Avoid_: Report, dashboard
+
 ### Living Doc types
 
 **Glossary**:
