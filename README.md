@@ -28,7 +28,10 @@ Keeps a project's documentation true while its code changes. Run `/ship-of-these
 | `document` | Write or refresh one doc type for one scope, e.g. for an existing project. |
 | `check` | Report Doc Drift, read-only. |
 | `release-notes` | Merge Change Fragments into `CHANGELOG.md` and the end-user release notes. |
+| `adopt` | Take over existing documentation: verify it against the code, classify it, centralize what holds. |
+| `prune-archive` | Clean up the archive `adopt` leaves behind; you decide per document. |
 
+The `verifier` agent checks doc statements against the code and is used by `document`, `distill`, `check` and `adopt`. Every statement carries an Evidence Level (ADR 0006).
 A Stop hook asks Claude to run `check` once when production code changed without any doc change. It needs `docs/agents/documentation.md`, so it stays silent in projects that have not run `setup`.
 
 ## Develop

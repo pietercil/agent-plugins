@@ -14,6 +14,9 @@ One `key: value` per line. The Stop hook reads these lines, so keep the format.
 - changelog-path: CHANGELOG.md
 - user-release-notes-path: docs/user/release-notes.md
 - reference-command: {{reference-command}}
+- dbml-path: docs/reference/data-model.dbml
+- dbml-command: {{dbml-command}}
+- archive-path: docs/archive/
 
 ## Living Docs
 

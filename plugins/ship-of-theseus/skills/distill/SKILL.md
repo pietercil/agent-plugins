@@ -25,7 +25,7 @@ Kinds of Change: feature, bugfix, refactor, infra, dependency/tooling.
 
 Done when every opened doc matches the code as it is now: each statement the Change made false is removed, each fact it added is present.
 
-Follow [../document/DOC-TYPES.md](../document/DOC-TYPES.md) for the opened type. Write the present state ("the discount applies per order line"), not the story of the Change. Run `reference-command` for generated Reference output instead of hand-editing it. Take terms from `GLOSSARY.md`; for a new or renamed concept, call Skill `domain-modeling`.
+Follow [../document/DOC-TYPES.md](../document/DOC-TYPES.md) for the opened type. Write the present state ("the discount applies per order line"), not the story of the Change. Tag each statement you write or keep with its Evidence Level. Run `reference-command` for generated Reference output instead of hand-editing it. Take terms from `GLOSSARY.md`; for a new or renamed concept, call Skill `domain-modeling`.
 
 ## 4. ADR
 
@@ -46,4 +46,4 @@ User: One sentence for end users. Omit this line when users notice nothing.
 
 ## 6. Report
 
-Done when each opened doc is listed with its reason, each skipped `maybe` doc with its reason, and each unverified claim named.
+Done when each opened doc is listed with its reason, each skipped `maybe` doc with its reason, and each `to-confirm` statement named. Run the `verifier` agent on every opened doc first and fix what it finds `contradicted`.

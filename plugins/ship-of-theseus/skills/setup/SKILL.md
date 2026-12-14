@@ -33,6 +33,7 @@ Lead each question with the recommended answer. Skip a question the exploration 
 3. **Existing docs**: map each Living Doc type to an existing doc folder where the project has one, and to the template default otherwise. `doc-paths` is the union of those locations.
 4. **Changelog**: keep Release Notes with Change Fragments? Recommend **on** for anything with released versions. If off, set `changelog: off`; `distill` writes no fragments and `release-notes` refuses to run.
 5. **Reference command**: the command that regenerates the Reference from code, or empty.
+6. **Data model**: where the `.dbml` file lives (recommend `docs/reference/data-model.dbml`) and the command that generates it from the ORM or schema, or empty. Skip when the project has no database.
 
 ### 4. Confirm and write
 
