@@ -1,0 +1,31 @@
+/* Editorial and calm, close to the decks. */
+:root { --sl-content-width: 52rem; }
+
+.sl-markdown-content h1, .content-panel h1, h1#_top { font-weight: 800; font-size: clamp(2rem, 5vw, 3rem); }
+.sl-markdown-content h2 { font-weight: 800; border-top: 6px solid var(--brand); padding-top: .5em; margin-top: 2.2em; width: fit-content; }
+.sl-markdown-content h2 a { color: inherit; }
+.sl-markdown-content pre, .sl-markdown-content .expressive-code { border-radius: 4px; }
+.hero h1 { font-weight: 800; }
+
+/* Parallelogram bullets in prose lists */
+.sl-markdown-content ul:not(:where(.not-content *)) { list-style: none; padding-inline-start: 1.6rem; }
+.sl-markdown-content ul:not(:where(.not-content *)) > li { position: relative; }
+.sl-markdown-content ul:not(:where(.not-content *)) > li::before { content: ""; position: absolute; left: -1.4rem; top: .55em; width: 11px; height: 11px; background: var(--brand); clip-path: polygon(30% 0, 100% 0, 70% 100%, 0 100%); }
+
+/* Flow: numbered step cards */
+.flow-v1 .v1-steps { display: grid; gap: 18px; counter-reset: s; }
+.flow-v1 .v1-step { display: block; }
+.flow-v1 .v1-step-head { display: flex; gap: 14px; align-items: center; margin-bottom: .6em; }
+.flow-v1 .v1-num { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 4px; background: var(--c); color: var(--panel); font-weight: 800; font-size: 1.4rem; }
+.flow-v1 .v1-step-head h3 { margin: 0; font-size: 1.5rem; font-weight: 800; }
+.flow-v1 .v1-step-head .eyebrow { margin: 0; }
+.flow-v1 .v1-side { margin-top: 2.2rem; }
+.flow-v1 .v1-side-list { margin-top: 1rem; }
+
+/* Plugin heading with its status label to the right of the title */
+.sl-markdown-content .plugin-head { display: flex; flex-wrap: wrap; gap: .4rem .6rem; padding-top: 2.2rem; align-items: flex-end; }
+.sl-markdown-content .plugin-head .pill { margin-bottom: .55rem; }
+.sl-markdown-content .plugin-head > *, .sl-markdown-content .plugin-head p { margin: 0; }
+.sl-markdown-content .plugin-head .sl-heading-wrapper { display: inline-flex; }
+.sl-markdown-content .plugin-head .sl-heading-wrapper h2 { margin: 0; }
+.sl-markdown-content .plugin-head .sl-anchor-link { display: none; }

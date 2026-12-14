@@ -1,0 +1,23 @@
+---
+import { getDict, type Lang } from '../lib/site';
+interface Props { lang: Lang; headingLevel?: 2 | 3 }
+const { lang, headingLevel = 2 } = Astro.props;
+const t = getDict(lang);
+const H = `h${headingLevel}` as 'h2' | 'h3';
+---
+<section class="concepts">
+  <H>{t.concepts.title} <span class="pill planned">{t.status.planned}</span></H>
+  <p class="dim">{t.concepts.lead}</p>
+  <dl class="terms grid cols-2">
+    {t.concepts.items.map((c) => (
+      <div class="term"><dt>{c.term}</dt><dd>{c.def}</dd></div>
+    ))}
+  </dl>
+  <h3 class="evidence-title">{t.concepts.evidenceTitle}</h3>
+  <p class="dim">{t.concepts.evidenceLead}</p>
+  <ol class="evidence">
+    {t.concepts.evidence.map((e, i) => (
+      <li style={`--lvl:${i}`}><strong>{e.level}</strong><span>{e.def}</span></li>
+    ))}
+  </ol>
+</section>

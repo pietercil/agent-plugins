@@ -1,0 +1,20 @@
+{
+  "name": "agent-plugins-website",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "prebuild": "node scripts/generate-content.mjs",
+    "build": "astro build",
+    "preview": "astro preview",
+    "generate": "node scripts/generate-content.mjs"
+  },
+  "dependencies": {
+    "@astrojs/starlight": "0.43.3",
+    "astro": "7.5.1"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  }
+}

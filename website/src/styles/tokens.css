@@ -1,0 +1,109 @@
+/* Pietercil house style (from decks/_shared/deck.css) mapped onto Starlight's theme variables,
+   plus the small set of shared component classes used by the flow components. */
+:root {
+  --brand: #eca900;
+  --brand-ink: #9a6e00;
+  --panel: #ffffff;
+  --bg-2: #f3f3f3;
+  --line: #d9d9d9;
+  --fg: #222222;
+  --fg-dim: #545454;
+  --fg-faint: #6b6b6b;
+  --ok: #4f7a45;
+  --bad: #c73434;
+  --slab: #222222;
+  --st-analysis: #9a6e00; --st-shaping: #5d7a52; --st-planning: #24727e;
+  --st-development: #3b5c9e; --st-maintenance: #b0512b; --st-core: #545454;
+  --f-body: "Manrope", "Nunito Sans", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --sl-font: var(--f-body);
+  --sl-font-mono: var(--f-mono);
+  --sl-content-width: 50rem;
+  --sl-color-accent-low: #fff1c2;
+  --sl-color-accent: #9a6e00;
+  --sl-color-accent-high: #6b4b00;
+  --sl-color-white: #222222;
+  --sl-color-gray-1: #222222;
+  --sl-color-gray-2: #3a3a3a;
+  --sl-color-gray-3: #545454;
+  --sl-color-gray-4: #6b6b6b;
+  --sl-color-gray-5: #d9d9d9;
+  --sl-color-gray-6: #f3f3f3;
+  --sl-color-gray-7: #f8f8f8;
+  --sl-color-black: #ffffff;
+}
+:root[data-theme="dark"] {
+  --panel: #262626; --bg-2: #222222; --line: #404040;
+  --fg: #f3f3f3; --fg-dim: #c4c4c4; --fg-faint: #9a9a9a;
+  --brand-ink: #eca900; --ok: #8fbf82; --bad: #ff6b6b; --slab: #111111;
+  --st-analysis: #eca900; --st-shaping: #9db893; --st-planning: #5fb7c2;
+  --st-development: #86a6e8; --st-maintenance: #e8865c; --st-core: #c4c4c4;
+  --sl-color-accent-low: #3d2f00;
+  --sl-color-accent: #eca900;
+  --sl-color-accent-high: #ffd45e;
+  --sl-color-white: #f3f3f3;
+  --sl-color-gray-1: #e6e6e6;
+  --sl-color-gray-2: #c4c4c4;
+  --sl-color-gray-3: #a3a3a3;
+  --sl-color-gray-4: #7d7d7d;
+  --sl-color-gray-5: #404040;
+  --sl-color-gray-6: #262626;
+  --sl-color-gray-7: #1f1f1f;
+  --sl-color-black: #1b1b1b;
+}
+
+/* Typography */
+h1, h2, h3, h4 { letter-spacing: -0.02em; text-wrap: balance; }
+:focus-visible { outline-color: var(--brand); }
+.sl-markdown-content .pill { vertical-align: middle; }
+
+/* Shared components (flow components live inside .not-content, so Starlight's prose spacing does not apply) */
+.mono { font-family: var(--f-mono); }
+.dim { color: var(--fg-dim); }
+.faint { color: var(--fg-faint); }
+.eyebrow { font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--c, var(--fg-dim)); margin: 0 0 .4em; }
+.not-content h3 { font-size: 1.2rem; font-weight: 700; letter-spacing: -0.01em; margin: 0 0 .4em; line-height: 1.2; color: var(--fg); }
+.not-content h4 { font-size: .95rem; font-weight: 700; margin: .9em 0 .2em; color: var(--fg); }
+.not-content p { margin: 0 0 .8em; line-height: 1.55; }
+.not-content ul, .not-content ol { margin: 0; padding: 0; list-style: none; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 18px 20px; min-width: 0; color: var(--fg); }
+.panel.top { border-top: 6px solid var(--c, var(--brand)); }
+.panel > :last-child { margin-bottom: 0; }
+.grid { display: grid; gap: 18px; }
+.cols-2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+.cols-3 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 .8em; }
+.pill { display: inline-flex; align-items: center; border-radius: 999px; padding: 1px 12px; font-size: .75rem; font-weight: 700; border: 1px solid var(--line); background: var(--bg-2); color: var(--fg-dim); white-space: nowrap; line-height: 1.6; }
+.pill.ok { color: var(--ok); border-color: currentColor; background: transparent; }
+.pill.planned { color: var(--brand-ink); border-color: currentColor; background: transparent; border-style: dashed; }
+.pill.gate { color: var(--bad); border-color: currentColor; background: transparent; }
+.pill.ext { color: var(--st-planning); border-color: currentColor; background: transparent; }
+.skill-chip { display: inline-flex; font-family: var(--f-mono); font-size: .8rem; padding: 2px 10px; border-radius: 4px; background: color-mix(in srgb, var(--c, var(--brand)) 16%, transparent); color: var(--fg); border: 1px solid color-mix(in srgb, var(--c, var(--brand)) 50%, transparent); text-decoration: none; }
+a.skill-chip:hover { background: color-mix(in srgb, var(--c, var(--brand)) 32%, transparent); }
+.v1-example { font-size: .9rem; color: var(--fg-dim); border-left: 3px solid var(--c, var(--brand)); padding-left: 10px; }
+.callout { border-left: 6px solid var(--brand); background: var(--bg-2); padding: 10px 14px; }
+
+/* Concept list */
+.concepts dl.terms { display: grid; gap: 12px; margin: 0 0 1em; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); }
+.concepts .term { background: var(--panel); border: 1px solid var(--line); border-left: 6px solid var(--brand); border-radius: 4px; padding: 10px 14px; }
+.concepts dt { font-weight: 800; color: var(--fg); }
+.concepts dd { margin: 2px 0 0; color: var(--fg-dim); font-size: .95rem; }
+.concepts ol.evidence { display: grid; gap: 8px; }
+.concepts ol.evidence li { display: grid; grid-template-columns: 9rem 1fr; gap: 12px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 4px; background: var(--panel); border-left: 6px solid color-mix(in srgb, var(--ok) calc(100% - var(--lvl) * 30%), var(--bad)); }
+.concepts ol.evidence strong { font-family: var(--f-mono); font-size: .85rem; }
+@media (max-width: 480px) { .concepts ol.evidence li { grid-template-columns: 1fr; gap: 0; } }
+
+
+/* Header menus: Starlight sizes the selects in `ch` of the fallback font, which cuts Manrope text ("Nederl…"). */
+starlight-lang-select select { min-inline-size: 10.5rem; }
+starlight-theme-select select { min-inline-size: 8.5rem; }
+
+/* Skill pages: small label above the English SKILL.md text (not a heading, so the outline stays clean) */
+.sl-markdown-content .source-label { font-size: .75rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--fg-dim); margin: 2rem 0 0; padding-top: .8rem; border-top: 1px solid var(--line); }
+
+/* Sidebar badges: quiet, not shouting */
+.sidebar-content .sl-badge { font-size: .68rem; padding: 0 .45em; font-weight: 600; }
+
+/* Home hero art */
+.hero-html { display: grid; place-items: center; }
+.art { display: block; width: min(100%, 440px); height: auto; }

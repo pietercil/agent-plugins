@@ -11,6 +11,10 @@ A Claude Code marketplace with plugins for software teams. Domain language is in
 
 Installing `ship-of-theseus` also enables `mattpocock-skills`, which it depends on ([ADR 0004](docs/adr/0004-hard-dependency-on-mattpocock-skills.md)).
 
+## Documentation site
+
+The flow (which skill when), every skill and the glossary are on the [documentation site](https://pietercil.github.io/agent-plugins/). It is generated from the plugin sources in `website/` ([ADR 0005](docs/adr/0005-marketplace-site-is-public-and-generated.md)).
+
 ## Plugins
 
 ### ship-of-theseus

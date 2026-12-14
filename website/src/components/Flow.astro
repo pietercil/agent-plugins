@@ -1,0 +1,65 @@
+---
+// Numbered step cards with "when" and "output".
+import SkillChip from './SkillChip.astro';
+import { accentVar, describeFlow } from '../lib/flow';
+import { getDict, type Lang, type PluginKey } from '../lib/site';
+interface Props { lang: Lang; plugin: PluginKey }
+const { lang, plugin } = Astro.props;
+const t = getDict(lang);
+const steps = describeFlow(plugin, t.flow[plugin]);
+const main = steps.filter((s) => s.kind === 'main');
+const side = steps.filter((s) => s.kind === 'side');
+---
+<div class="not-content flow-root flow-v1">
+<ol class="v1-steps" aria-label={t.flow.mainLine}>
+  {main.map((s, i) => (
+    <li class="v1-step panel top" style={`--c:${accentVar(s.accent)}`}>
+      <div class="v1-step-head">
+        <span class="v1-num" aria-hidden="true">{i + 1}</span>
+        <div>
+          <p class="eyebrow">{t.flow.step} {i + 1}</p>
+          <h3>{s.title}</h3>
+        </div>
+      </div>
+      <div class="chips">
+        {s.skills.map((k) => <SkillChip skill={k} lang={lang} color={accentVar(s.accent)} />)}
+        {s.optional && <span class="pill">{t.flow.optional}</span>}
+        {s.gate && <span class="pill gate">{t.flow.gate}</span>}
+        {s.skills.some((k) => k.ext) && <span class="pill ext">{t.flow.external}</span>}
+        {s.planned && <span class="pill planned">{t.status.planned}</span>}
+      </div>
+      <h4>{t.flow.when}</h4>
+      <p>{s.when}</p>
+      <h4>{t.flow.output}</h4>
+      <p>{s.output}</p>
+      <p class="v1-example"><strong>{t.flow.example}.</strong> {s.example}</p>
+    </li>
+  ))}
+</ol>
+{side.length > 0 && (
+  <div class="v1-side">
+    <h3>{t.flow.sideLines}</h3>
+    <p class="dim">{t.flow.legend}</p>
+    <ul class="grid cols-3 v1-side-list">
+      {side.map((s) => (
+        <li class="panel top" style={`--c:${accentVar(s.accent)}`}>
+          <h3>{s.title}</h3>
+          <div class="chips">
+            {s.skills.map((k) => <SkillChip skill={k} lang={lang} color={accentVar(s.accent)} />)}
+            <span class="pill">{t.flow.optional}</span>
+            {s.planned && <span class="pill planned">{t.status.planned}</span>}
+          </div>
+          <h4>{t.flow.when}</h4>
+          <p>{s.when}</p>
+          <h4>{t.flow.output}</h4>
+          <p>{s.output}</p>
+          {s.followUps && (
+            <p>{t.flow.followUps}: {s.followUps.map((k) => <SkillChip skill={k} lang={lang} />)}</p>
+          )}
+          <p class="v1-example"><strong>{t.flow.example}.</strong> {s.example}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+)}
+</div>
