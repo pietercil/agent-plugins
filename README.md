@@ -47,7 +47,7 @@ Modernizes a legacy codebase one vertical Slice at a time and builds the documen
 | `refactor` | Refactor one characterized Slice toward the Target Profile in small steps, tests green; hands over to `ship-of-theseus:distill`. |
 | `audit` | Optional performance or security audit of a Context or Slice; findings recorded, nothing fixed. |
 | `status` | Progress, blockers and open questions from the Slice Register. |
-| `review` | Offline Review Bundle: Map graph, Open Questions, Slice board and evidence map; mark findings ok / wrong / answered and feed the verdicts back. |
+| `review` | Offline Review Bundle: Map graph, data map, Open Questions, Slice board and evidence map; mark findings ok / wrong / answered and feed the verdicts back. |
 | `evolve` | Skeleton: research a technology evolution, update the Target Profile, record an ADR; you then run `to-spec` and `to-tickets`. |
 
 ## Develop
