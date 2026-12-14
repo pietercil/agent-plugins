@@ -36,11 +36,12 @@ A Stop hook asks Claude to run `check` once when production code changed without
 
 ### codebase-modernization
 
-Modernizes a legacy codebase one vertical Slice at a time and builds the documentation as it goes. Depends on `ship-of-theseus` and `mattpocock-skills`. Early: only `setup` exists so far; run `/codebase-modernization:setup` once per project.
+Modernizes a legacy codebase one vertical Slice at a time and builds the documentation as it goes. Depends on `ship-of-theseus` and `mattpocock-skills`. Early: `setup` and `map` exist so far; run `/codebase-modernization:setup` once per project, then `/codebase-modernization:map`.
 
 | Skill | Purpose |
 | --- | --- |
 | `setup` | Write the Target Profile, audit modules and safety-gate exceptions to `docs/agents/modernization.md`. |
+| `map` | Map the whole repository shallowly: Contexts, data, integrations, hotspots. Writes `docs/modernization/map.md` and Context Profiles. |
 
 ## Develop
 
