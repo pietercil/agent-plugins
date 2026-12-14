@@ -1,0 +1,9 @@
+---
+import Default from '@astrojs/starlight/components/Footer.astro';
+import mark from '../assets/mark.svg';
+---
+<Default><slot /></Default>
+<img class="sig" src={mark.src} alt="" width="34" height="33" />
+<style>
+  .sig { display: block; margin: 2rem 0 0 auto; opacity: .9; }
+</style>

@@ -1,0 +1,10 @@
+---
+import { href, pluginSlug, type Lang } from '../lib/site';
+import type { SkillRef } from '../lib/flow';
+interface Props { skill: SkillRef; lang: Lang; color?: string }
+const { skill, lang, color } = Astro.props;
+const label = '/' + skill.name;
+---
+{skill.ext || !skill.plugin
+  ? <span class="skill-chip" style={color ? `--c:${color}` : undefined}>{label}</span>
+  : <a class="skill-chip" style={color ? `--c:${color}` : undefined} href={href(lang, `skills/${pluginSlug[skill.plugin]}/${skill.name}`)}>{label}</a>}
