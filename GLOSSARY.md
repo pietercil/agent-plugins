@@ -56,6 +56,40 @@ _Avoid_: TODO, unknown
 A self-contained offline page set that supports a whole codebase modernization: how the codebase is built, where the gaps are, where it should go. A human marks each finding as ok, wrong or answered, and a skill reads the verdicts back.
 _Avoid_: Report, dashboard
 
+### Modernization
+
+**Map**:
+The shallow picture of a whole repository: its Contexts, dependencies, data, integrations and hotspots. Never deep; depth belongs to a Slice.
+_Avoid_: Inventory, audit
+
+**Context**:
+One deployable or build group of a repository, with its own Context Profile. Boundaries follow build and deploy structure, not folders.
+_Avoid_: Module, bounded context
+
+**Slice** (NL: verticale snede):
+One vertical cut through the stack that is characterized, refactored and distilled as a unit. Modernization takes one Slice at a time, never all up front.
+_Avoid_: Phase, epic, module
+
+**Tracer Bullet**:
+The first Slice, chosen to prove the whole route from characterization to Living Docs before the others follow.
+_Avoid_: Pilot, spike
+
+**Target Profile**:
+The versioned, dated description of the state a codebase is modernized towards: principles plus stack specifics.
+_Avoid_: Standard, guideline
+
+**Slice Register**:
+The single file that records the status of every Slice. No other document records status.
+_Avoid_: Backlog, board
+
+**Characterization Test**:
+A test that pins what the code does today at a Seam, written before refactoring, so behaviour changes are noticed.
+_Avoid_: Regression test, unit test
+
+**Seam**:
+A place where an external system or dependency can be replaced by a test double without editing the code under test.
+_Avoid_: Mock point, hook
+
 ### Living Doc types
 
 **Glossary**:

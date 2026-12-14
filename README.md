@@ -34,6 +34,14 @@ Keeps a project's documentation true while its code changes. Run `/ship-of-these
 The `verifier` agent checks doc statements against the code and is used by `document`, `distill`, `check` and `adopt`. Every statement carries an Evidence Level (ADR 0006).
 A Stop hook asks Claude to run `check` once when production code changed without any doc change. It needs `docs/agents/documentation.md`, so it stays silent in projects that have not run `setup`.
 
+### codebase-modernization
+
+Modernizes a legacy codebase one vertical Slice at a time and builds the documentation as it goes. Depends on `ship-of-theseus` and `mattpocock-skills`. Early: only `setup` exists so far; run `/codebase-modernization:setup` once per project.
+
+| Skill | Purpose |
+| --- | --- |
+| `setup` | Write the Target Profile, audit modules and safety-gate exceptions to `docs/agents/modernization.md`. |
+
 ## Develop
 
 ```
