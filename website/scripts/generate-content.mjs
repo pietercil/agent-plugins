@@ -65,7 +65,7 @@ function dropH1(body) {
     return true;
   }).join('\n');
 }
-const skillOrder = ['setup', 'document', 'check', 'distill', 'release-notes', 'adopt', 'prune-archive'];
+const skillOrder = ['setup', 'document', 'check', 'distill', 'release-notes', 'adopt', 'prune-archive', 'map', 'mise-en-place', 'characterize', 'refactor', 'audit', 'evolve', 'status'];
 const realSkills = [];
 for (const plugin of readdirSync(join(repo, 'plugins'))) {
   const dir = join(repo, 'plugins', plugin, 'skills');
@@ -187,7 +187,7 @@ ${t.flow.lead}
 
 ## codebase-modernization
 
-<span class="pill planned">${t.status.planned}</span>
+<span class="pill planned">${t.status.early}</span>
 
 </div>
 
@@ -253,7 +253,7 @@ description: ${q(cm.tagline)}
 ---
 import ConceptList from '../../../../components/ConceptList.astro';
 
-<span class="pill planned">${t.status.planned}</span>
+<span class="pill planned">${t.status.early}</span>
 
 :::caution
 ${cm.plannedNote}
@@ -305,7 +305,7 @@ import { Card, CardGrid } from '@astrojs/starlight/components';
 
     [ship-of-theseus &rarr;](./plugins/ship-of-theseus/)
   </Card>
-  <Card title="codebase-modernization (${t.status.planned.toLowerCase()})" icon="setting">
+  <Card title="codebase-modernization (${t.status.early.toLowerCase()})" icon="setting">
     **${cm.tagline}**
 
     ${cm.intro}

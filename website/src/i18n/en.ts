@@ -29,7 +29,7 @@ export const en: Dict = {
     flowCta: 'Open the flow',
     glossaryCta: 'Browse the glossary',
   },
-  status: { available: 'Available', planned: 'Planned' },
+  status: { available: 'Available', planned: 'Planned', early: 'Early' },
   plugins: {
     ship: {
       name: 'ship-of-theseus',
@@ -39,15 +39,15 @@ export const en: Dict = {
       hookTitle: 'Stop hook',
       hookBody: 'A Stop hook asks Claude to run `check` once when production code changed without any doc changing. Without `setup` the hook stays silent.',
       v01: { title: 'Version 0.1 (available)', items: ['setup, distill, document, check and release-notes', 'Doc Drift reminder through the Stop hook', 'Change Fragments for release notes'] },
-      v02: { title: 'Version 0.2 (planned)', items: ['An evidence level on every statement: tested, read, inferred or to-confirm', 'A verifier agent that checks statements against the code', 'adopt: take over existing documentation by inventorying, verifying and centralizing it', 'prune-archive: clean up archived documents, you decide per document', 'A generated .dbml as data-model Reference'] },
+      v02: { title: 'Version 0.2 (available)', items: ['An evidence level on every statement: tested, read, inferred or to-confirm', 'A verifier agent that checks statements against the code', 'adopt: take over existing documentation by inventorying, verifying and centralizing it', 'prune-archive: clean up archived documents, you decide per document', 'A generated .dbml as data-model Reference'] },
     },
     cm: {
       name: 'codebase-modernization',
       tagline: 'Modernise an existing codebase in small, proven steps.',
       intro: 'You take one vertical Slice at a time: understand first, then build a safety net of Characterization Tests, and only then rewrite. Everything you learn flows back into the Map and the Living Docs.',
       forWho: 'For teams that inherit or outgrow a codebase and do not want a big-bang rewrite.',
-      plannedNote: 'This plugin is not built yet. The page describes the plan; skills and order may still change.',
-      v01: { title: 'First version (planned)', items: ['A main line from setup to distill, with a gate after characterize', 'Side lines for audit, evolve and status', 'Map, Slice Register and Open Questions as fixed artefacts'] },
+      plannedNote: 'Early version: all skills exist, but none has been proven on a real project yet. Skills and order may still change.',
+      v01: { title: 'First version (early)', items: ['A main line from setup to distill, with a gate after characterize', 'Side lines for audit, evolve and status', 'Map, Slice Register and Open Questions as fixed artefacts'] },
     },
   },
   pluginPage: {
@@ -62,7 +62,7 @@ export const en: Dict = {
     lead: 'Every plugin follows a lifecycle. Find your step and use the skill that goes with it.',
     tabShip: 'ship-of-theseus',
     tabCm: 'codebase-modernization',
-    plannedBanner: 'Planned: this plugin does not exist yet.',
+    plannedBanner: 'Early: built, not yet proven on a real project.',
     when: 'When you use it',
     output: 'What it produces',
     example: 'Example: Acme Orders',
@@ -101,7 +101,7 @@ export const en: Dict = {
   },
   concepts: {
     title: 'Concepts of codebase-modernization',
-    lead: 'These concepts belong to the planned plugin and may still change.',
+    lead: 'These concepts belong to the early plugin and may still change.',
     items: [
       { term: 'Map', def: 'Overview of the existing codebase, split into Contexts.' },
       { term: 'Context', def: 'A bounded part of the codebase with its own language and edges.' },

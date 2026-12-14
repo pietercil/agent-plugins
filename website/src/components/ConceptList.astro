@@ -6,7 +6,7 @@ const t = getDict(lang);
 const H = `h${headingLevel}` as 'h2' | 'h3';
 ---
 <section class="concepts">
-  <H>{t.concepts.title} <span class="pill planned">{t.status.planned}</span></H>
+  <H>{t.concepts.title} <span class="pill planned">{t.status.early}</span></H>
   <p class="dim">{t.concepts.lead}</p>
   <dl class="terms grid cols-2">
     {t.concepts.items.map((c) => (
