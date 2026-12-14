@@ -5,6 +5,8 @@ export default defineConfig({
   site: 'https://pietercil.github.io',
   base: '/agent-plugins/',
   trailingSlash: 'always',
+  // Starlight only creates /nl/ and /en/; send the site root to the default language.
+  redirects: { '/': '/agent-plugins/nl/' },
   devToolbar: { enabled: false },
   integrations: [
     starlight({
