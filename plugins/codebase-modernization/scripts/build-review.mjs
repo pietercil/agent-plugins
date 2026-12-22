@@ -8,6 +8,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from 'node:fs';
 import { dirname, join, relative, resolve, basename } from 'node:path';
 import { execFile } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { gitFiles, parseRef, resolveRef, fileLines, snippet, modifiedPaths, sourceInfo, makeUrl } from './refs.mjs';
 
 const args = process.argv.slice(2);
@@ -299,6 +300,7 @@ questions.forEach((q) => {
 
 const data = {
   source: { kind: src.kind, mode: src.mode, ref: src.mode === 'commit' ? src.short : src.ref, branch: src.branch, commit: src.short }, snippets: withCode,
+  bundle: createHash('sha1').update(root + '|' + (focusSlice ? focusSlice.slug : '')).digest('hex').slice(0, 12),
   generated: new Date().toISOString().slice(0, 10), lang, level, narrative,
   focus: focusSlice ? { slug: focusSlice.slug, name: focusSlice.name, context: focusSlice.context, goal: focusSlice.goal, tokens: focusSlice.tokens } : null,
   contexts, profiles, hotspots, evidence, questions,

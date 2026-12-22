@@ -47,7 +47,7 @@ export const nl = {
       intro: 'Je pakt één verticale Slice tegelijk: eerst begrijpen, dan een vangnet van Characterization Tests bouwen, dan pas herschrijven. Alles wat je leert gaat terug in de Map en de Living Docs.',
       forWho: 'Voor teams die een codebase erven of ontgroeien en die niet in één keer willen herschrijven.',
       plannedNote: 'Vroege versie: alle skills bestaan, maar geen enkele is al bewezen op een echt project. Skills en volgorde kunnen nog veranderen.',
-      v01: { title: 'Versie 0.3 (vroeg)', items: ['Een hoofdlijn van setup tot distill, met een reviewstap en een poort na characterize', 'Zijlijnen voor audit, evolve en status', 'Een Review Bundle die met diagrammen toont waar duidelijkheid ontbreekt, in jouw taal (EN/NL/FR) en niveau, gericht op één Slice, met exacte codefragmenten en links naar je repository', 'Map, Slice Register en Open Questions als vaste artefacten'] },
+      v01: { title: 'Versie 0.3.1 (vroeg)', items: ['Een hoofdlijn van setup tot distill, met een reviewstap en een poort na characterize', 'Zijlijnen voor audit, evolve en status', 'Een Review Bundle die met diagrammen toont waar duidelijkheid ontbreekt, in jouw taal (EN/NL/FR) en niveau, gericht op één Slice, met exacte codefragmenten en links naar je repository', 'Map, Slice Register en Open Questions als vaste artefacten'] },
     },
   },
   pluginPage: {
