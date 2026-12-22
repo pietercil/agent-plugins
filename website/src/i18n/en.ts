@@ -47,7 +47,7 @@ export const en: Dict = {
       intro: 'You take one vertical Slice at a time: understand first, then build a safety net of Characterization Tests, and only then rewrite. Everything you learn flows back into the Map and the Living Docs.',
       forWho: 'For teams that inherit or outgrow a codebase and do not want a big-bang rewrite.',
       plannedNote: 'Early version: all skills exist, but none has been proven on a real project yet. Skills and order may still change.',
-      v01: { title: 'Version 0.3 (early)', items: ['A main line from setup to distill, with a review step and a gate after characterize', 'Side lines for audit, evolve and status', 'A Review Bundle that shows in diagrams where clarity is missing, in your language (EN/NL/FR) and level, focused on one Slice, with exact code snippets and links to your repository', 'Map, Slice Register and Open Questions as fixed artefacts'] },
+      v01: { title: 'Version 0.3.1 (early)', items: ['A main line from setup to distill, with a review step and a gate after characterize', 'Side lines for audit, evolve and status', 'A Review Bundle that shows in diagrams where clarity is missing, in your language (EN/NL/FR) and level, focused on one Slice, with exact code snippets and links to your repository', 'Map, Slice Register and Open Questions as fixed artefacts'] },
     },
   },
   pluginPage: {

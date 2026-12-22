@@ -17,7 +17,7 @@ nav{display:flex;gap:2px;padding:6px 16px 0;border-bottom:1px solid var(--line);
 nav button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;white-space:nowrap}nav button.on{border-bottom-color:var(--brand);font-weight:600}
 nav .n{color:var(--dim);font-size:12px}
 main{padding:14px 16px 64px;max-width:72rem;margin:0 auto}
-h2{font-size:16px;margin:22px 0 6px}h3{font-size:14px;margin:14px 0 4px}
+h2{font-size:22px;font-weight:700;line-height:1.25;margin:28px 0 8px}h3{font-size:17px;font-weight:600;margin:18px 0 6px}
 .lead{color:var(--dim);margin:2px 0 12px;max-width:52rem}.meta{font:12px var(--m);color:var(--dim)}
 .banner{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--brand);border-radius:4px;padding:8px 12px;margin:0 0 12px}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:10px;margin:8px 0}
@@ -28,13 +28,14 @@ h2{font-size:16px;margin:22px 0 6px}h3{font-size:14px;margin:14px 0 4px}
 .badge.fill{background:var(--c);color:#fff;border-color:var(--c)}
 .item{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--c,var(--line));border-radius:4px;padding:8px 12px;margin:6px 0}
 .item.wrong{outline:2px solid var(--bad)}.item.ok{outline:2px solid var(--ok)}.item.dim{opacity:.55}
-.top{display:flex;gap:8px;align-items:baseline;cursor:pointer}.top .st{flex:1}.lvl{font:600 11px var(--m);color:var(--c);text-transform:uppercase;white-space:nowrap}
+.top{display:flex;gap:8px;align-items:baseline;cursor:pointer}.top .st{flex:1;font-size:17px;font-weight:600;line-height:1.35}.lvl{font:600 11px var(--m);color:var(--c);text-transform:uppercase;white-space:nowrap}
 .body{display:none;margin-top:8px;border-top:1px dashed var(--line);padding-top:8px}.item.open>.body{display:block}
-.field{margin:6px 0}.field>b{display:block;font:600 11px var(--m);color:var(--dim);text-transform:uppercase}
+.field{margin:16px 0;font-size:15px;line-height:1.6}.field>b{display:block;width:fit-content;font:700 12px var(--f);letter-spacing:.07em;color:var(--dim);text-transform:uppercase;border-bottom:2px solid var(--brand);padding-bottom:1px;margin-bottom:6px}
 .cb{border:1px solid var(--line);border-radius:4px;margin:6px 0;overflow:hidden;font:12px var(--m)}.cb .h{padding:3px 8px;background:var(--bg);color:var(--dim);display:flex;gap:8px;flex-wrap:wrap}.cb .h a{color:var(--brand)}.cb .h .bad{color:var(--bad)}.cb .h .mod{color:var(--inferred,#b8860b)}
 .cb pre{margin:0;padding:4px 0;overflow:auto;max-height:340px;background:var(--panel)}.cb pre div{display:flex;white-space:pre;padding:0 8px}.cb pre i{font-style:normal;color:var(--dim);width:44px;flex:none;text-align:right;padding-right:10px;user-select:none}.cb pre .hl{background:color-mix(in srgb,var(--brand) 16%,transparent)}
 .lv-business .cb{display:none}.lv-analyst .cb:not([open]) pre{display:none}.cb .h{cursor:pointer}
-.refs{font:12px var(--m);color:var(--dim);word-break:break-all}
+.refs{font:15px/1.6 var(--f);color:var(--fg);overflow-wrap:break-word}.refs code,.field code{font:13px var(--m);background:var(--bg);border:1px solid var(--line);border-radius:3px;padding:0 4px;overflow-wrap:break-word}
+.opt .meta{font:14px var(--f);color:var(--dim)}
 .opt{display:flex;gap:8px;margin:4px 0;padding:4px 8px;border:1px solid var(--line);border-radius:4px;cursor:pointer}.opt:hover{border-color:var(--brand)}.opt.sel{border-color:var(--brand);background:color-mix(in srgb,var(--brand) 14%,transparent);box-shadow:inset 3px 0 0 var(--brand)}.opt b{color:var(--brand)}
 .act{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;align-items:center}
 .act input,input.q{flex:1;min-width:12rem;font:inherit;padding:4px 8px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--fg)}
@@ -61,7 +62,7 @@ svg.tm text{font:11px var(--f);fill:#fff;pointer-events:none}
 <h1><span id="ttl"></span> <small id="gen"></small></h1>
 <select id="lang" aria-label="language"><option value="en">English</option><option value="nl">Nederlands</option><option value="fr">Français</option></select>
 <select id="lvl" aria-label="level"></select>
-<button class="primary" id="export"></button></header>
+<button id="clr"></button><button class="primary" id="export"></button></header>
 <nav id="tabs"></nav><main id="view"></main>
 <script id="data" type="application/json">__DATA__</script>
 <script>/*__MERMAID__*/</script>
@@ -76,7 +77,7 @@ en:{title:'Review Bundle',export:'Export verdicts.json',level:'Level',levels:{bu
  risk:{low:'low risk',medium:'medium risk',high:'high risk',unknown:'risk unknown'},
  humanOk:'confirmed by a human',aim:'aim: pin it with a unit or integration test',answered:'answered',settled:'settled',blocking:'blocks characterization',nonBlocking:'does not block',open:'open',
  whyAsked:'Why this is asked',codeShows:'What the code shows',dependsOn:'What depends on it',options:'Possible answers and what they mean',who:'Who can answer',sketch:'Sketch',missing:'No explanation written yet. Ask Claude to run /codebase-modernization:review again.',
- codeBanner:'This page contains source code. Keep it on this computer and do not share it outside the team.',codeAt:'at',modified:'file changed since this commit',noLink:'no link: push the branch to get links',refBad:{missing:'file not found in the repository',ambiguous:'several files match; the reference must be exact',noline:'no line number',outofrange:'line is outside the file'},trunc:'shortened',open:'open in repository',refs:'code references',noRefs:'no code reference',statements:'statements',
+ codeBanner:'This page contains source code. Keep it on this computer and do not share it outside the team.',codeAt:'at',modified:'file changed since this commit',noLink:'no link: push the branch to get links',refBad:{missing:'file not found in the repository',ambiguous:'several files match; the reference must be exact',noline:'no line number',outofrange:'line is outside the file'},trunc:'shortened',clear:'Clear saved answers',clearAsk:'Remove all answers saved in this browser for this page?',savedNote:'Answers are saved in this browser. Export verdicts.json to hand them back.',oldTitle:'Earlier answers (question changed or gone)',oldNote:'These answers were saved for a question that is no longer on the page.',refs:'code references',noRefs:'no code reference',statements:'statements',
  ovIntro:'This page helps you decide where clarity is still missing before tests are written and code is refactored.',ovStart:'Start here: questions that block characterization',ovNone:'No blocking questions. The Slice can be characterized.',
  ovLegend:'How sure are we about a statement?',ovHuman:'A human answer is a stepping stone, not proof: the goal is that a test pins it.',
  stCtx:'Contexts',stQ:'open questions',stBlock:'blocking',stSlices:'Slices',stStmt:'statements',
@@ -98,7 +99,7 @@ nl:{title:'Reviewpakket',export:'Exporteer verdicts.json',level:'Niveau',levels:
  risk:{low:'laag risico',medium:'middel risico',high:'hoog risico',unknown:'risico onbekend'},
  humanOk:'bevestigd door een mens',aim:'doel: vastleggen met een unit- of integratietest',answered:'beantwoord',settled:'vastgesteld',blocking:'blokkeert characterization',nonBlocking:'blokkeert niet',open:'open',
  whyAsked:'Waarom dit gevraagd wordt',codeShows:'Wat de code toont',dependsOn:'Wat ervan afhangt',options:'Mogelijke antwoorden en wat ze betekenen',who:'Wie kan antwoorden',sketch:'Schets',missing:'Nog geen uitleg geschreven. Vraag Claude om /codebase-modernization:review opnieuw uit te voeren.',
- codeBanner:'Deze pagina bevat broncode. Hou ze op deze computer en deel ze niet buiten het team.',codeAt:'op',modified:'bestand gewijzigd sinds deze commit',noLink:'geen link: push de branch om links te krijgen',refBad:{missing:'bestand niet gevonden in de repository',ambiguous:'meerdere bestanden komen overeen; de verwijzing moet exact zijn',noline:'geen regelnummer',outofrange:'regel valt buiten het bestand'},trunc:'ingekort',open:'openen in repository',refs:'code-verwijzingen',noRefs:'geen code-verwijzing',statements:'beweringen',
+ codeBanner:'Deze pagina bevat broncode. Hou ze op deze computer en deel ze niet buiten het team.',codeAt:'op',modified:'bestand gewijzigd sinds deze commit',noLink:'geen link: push de branch om links te krijgen',refBad:{missing:'bestand niet gevonden in de repository',ambiguous:'meerdere bestanden komen overeen; de verwijzing moet exact zijn',noline:'geen regelnummer',outofrange:'regel valt buiten het bestand'},trunc:'ingekort',clear:'Wis bewaarde antwoorden',clearAsk:'Alle in deze browser bewaarde antwoorden voor deze pagina verwijderen?',savedNote:'Antwoorden worden bewaard in deze browser. Exporteer verdicts.json om ze terug te geven.',oldTitle:'Oude antwoorden (vraag gewijzigd of verdwenen)',oldNote:'Deze antwoorden zijn bewaard voor een vraag die niet meer op de pagina staat.',refs:'code-verwijzingen',noRefs:'geen code-verwijzing',statements:'beweringen',
  ovIntro:'Deze pagina helpt je te beslissen waar nog duidelijkheid ontbreekt voordat er tests worden geschreven en code wordt herwerkt.',ovStart:'Begin hier: vragen die characterization blokkeren',ovNone:'Geen blokkerende vragen. De Slice kan gekarakteriseerd worden.',
  ovLegend:'Hoe zeker zijn we van een bewering?',ovHuman:'Een menselijk antwoord is een opstap, geen bewijs: het doel is dat een test het vastlegt.',
  stCtx:'Contexts',stQ:'open vragen',stBlock:'blokkerend',stSlices:'Slices',stStmt:'beweringen',
@@ -120,7 +121,7 @@ fr:{title:'Paquet de revue',export:'Exporter verdicts.json',level:'Niveau',level
  risk:{low:'risque faible',medium:'risque moyen',high:'risque élevé',unknown:'risque inconnu'},
  humanOk:'confirmé par un humain',aim:'objectif : le figer par un test unitaire ou d’intégration',answered:'répondu',settled:'établi',blocking:'bloque la caractérisation',nonBlocking:'ne bloque pas',open:'ouvert',
  whyAsked:'Pourquoi cette question',codeShows:'Ce que montre le code',dependsOn:'Ce qui en dépend',options:'Réponses possibles et leurs conséquences',who:'Qui peut répondre',sketch:'Schéma',missing:'Pas encore d’explication. Demandez à Claude de relancer /codebase-modernization:review.',
- codeBanner:'Cette page contient du code source. Gardez-la sur cet ordinateur et ne la partagez pas hors de l\'équipe.',codeAt:'à',modified:'fichier modifié depuis ce commit',noLink:'pas de lien : poussez la branche pour obtenir des liens',refBad:{missing:'fichier introuvable dans le dépôt',ambiguous:'plusieurs fichiers correspondent ; la référence doit être exacte',noline:'pas de numéro de ligne',outofrange:'ligne hors du fichier'},trunc:'raccourci',open:'ouvrir dans le dépôt',refs:'références de code',noRefs:'aucune référence de code',statements:'affirmations',
+ codeBanner:'Cette page contient du code source. Gardez-la sur cet ordinateur et ne la partagez pas hors de l\'équipe.',codeAt:'à',modified:'fichier modifié depuis ce commit',noLink:'pas de lien : poussez la branche pour obtenir des liens',refBad:{missing:'fichier introuvable dans le dépôt',ambiguous:'plusieurs fichiers correspondent ; la référence doit être exacte',noline:'pas de numéro de ligne',outofrange:'ligne hors du fichier'},trunc:'raccourci',clear:'Effacer les réponses enregistrées',clearAsk:'Supprimer toutes les réponses enregistrées dans ce navigateur pour cette page ?',savedNote:'Les réponses sont enregistrées dans ce navigateur. Exportez verdicts.json pour les transmettre.',oldTitle:'Anciennes réponses (question modifiée ou disparue)',oldNote:'Ces réponses concernent une question qui n\'est plus sur la page.',refs:'références de code',noRefs:'aucune référence de code',statements:'affirmations',
  ovIntro:'Cette page vous aide à décider où il manque encore de la clarté avant d’écrire des tests et de remanier le code.',ovStart:'Commencez ici : les questions qui bloquent la caractérisation',ovNone:'Aucune question bloquante. La Slice peut être caractérisée.',
  ovLegend:'Quel est notre degré de certitude sur une affirmation ?',ovHuman:'Une réponse humaine est un tremplin, pas une preuve : l’objectif est qu’un test la fige.',
  stCtx:'Contexts',stQ:'questions ouvertes',stBlock:'bloquantes',stSlices:'Slices',stStmt:'affirmations',
@@ -139,7 +140,16 @@ const V={},off=new Set(),openIds=new Set(),T=()=>I[lang],LV=['tested','read','in
 const TABK=['overview','system','clarity','questions','data','hotspots','slices','gaps','evidence'];
 if(TABK.includes(location.hash.slice(1)))tab=location.hash.slice(1);
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const slot=id=>V[id]=V[id]||{};const view=document.getElementById('view');
+const slot=id=>V[id]=V[id]||{};
+const hash=s=>{let h=5381;s=String(s);for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return(h>>>0).toString(36)};
+const SK={};D.questions.forEach(q=>SK[q.id]='q|'+q.source+'|'+(q.n||'')+'|'+hash(q.question));D.evidence.forEach(e=>SK[e.id]='e|'+e.doc+'|'+hash(e.statement));
+const skey=id=>SK[id]||id,STORE='review-bundle:'+(D.bundle||'');let OLD={};
+function save(){try{const o={};for(const id in V){const x=V[id];if(x&&(x.verdict||x.answer||x.option))o[skey(id)]=Object.assign({},x,SK[id]&&SK[id][0]==='q'?{q:(D.questions.find(q=>q.id===id)||{}).question}:{});}
+ for(const k in OLD)if(!(k in o))o[k]=OLD[k];localStorage.setItem(STORE,JSON.stringify(o))}catch(e){}}
+function restore(){try{const o=JSON.parse(localStorage.getItem(STORE)||'{}'),cur={};for(const id in SK)cur[SK[id]]=id;
+ for(const k in o){if(cur[k]){const x=Object.assign({},o[k]);delete x.q;V[cur[k]]=x}else OLD[k]=o[k]}}catch(e){}}
+restore();
+['click','change','input'].forEach(ev=>document.addEventListener(ev,()=>setTimeout(save,0)));const view=document.getElementById('view');
 const cssv=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim()||'#888';
 const N=D.narrative||{};
 const NQ=q=>Object.assign({},q,(N.questions&&(N.questions[q.id]||N.questions[q.n]))||{});
@@ -155,7 +165,7 @@ function settledBadge(x){const s=settledOf(x);if(!s)return'';
 // ---- shell
 function shell(){document.documentElement.lang=lang;document.body.className='lv-'+level;
  document.getElementById('ttl').textContent=T().title;document.getElementById('gen').textContent='· '+D.generated;
- document.getElementById('export').textContent=T().export;
+ document.getElementById('export').textContent=T().export;const cb=document.getElementById('clr');cb.textContent=T().clear;cb.title=T().savedNote;
  const l=document.getElementById('lvl');l.innerHTML=['business','analyst','developer'].map(k=>'<option value="'+k+'"'+(k===level?' selected':'')+'>'+esc(T().levels[k])+'</option>').join('');
  document.getElementById('lang').value=lang;
  const cnt={overview:'',system:D.contexts.length,clarity:'',questions:D.questions.filter(q=>q.status==='open'&&q.focus).length,data:D.dbml.tables.length,hotspots:D.hotspots.length,slices:D.slices.length,gaps:'',evidence:D.evidence.length};
@@ -167,7 +177,7 @@ document.getElementById('lvl').onchange=e=>{level=e.target.value;render()};
 function banner(){return (D.snippets?'<div class="banner" style="border-color:var(--bad)">⚠ '+esc(T().codeBanner)+'</div>':'')+'<div class="banner">'+(D.focus?'<b>'+esc(T().focus)+':</b> '+esc(D.focus.name)+(D.focus.context?' <span class="meta">· '+esc(D.focus.context)+'</span>':'')+(D.focus.goal?'<div class="lead" style="margin:4px 0 0">'+esc(D.focus.goal)+'</div>':''):esc(T().whole))+'</div>'}
 function controls(id,ph){const v=V[id]||{};return '<div class="act"><button data-v="ok" class="'+(v.verdict==='ok'?'sel':'')+'">'+esc(T().ok)+'</button><button data-v="wrong" class="'+(v.verdict==='wrong'?'sel':'')+'">'+esc(T().wrong)+'</button><input placeholder="'+esc(ph)+'" value="'+esc(v.answer||'')+'"></div>'}
 function wire(el,id){el.querySelectorAll('.act button').forEach(b=>b.onclick=()=>{const c=slot(id);c.verdict=c.verdict===b.dataset.v?undefined:b.dataset.v;el.classList.remove('ok','wrong');if(c.verdict)el.classList.add(c.verdict);el.querySelectorAll('.act button').forEach(x=>x.classList.toggle('sel',x.dataset.v===c.verdict))});
- const i=el.querySelector('.act input');if(i)i.onchange=e=>{const c=slot(id);c.answer=e.target.value;if(c.option&&!c.answer.startsWith(c.option+':')){c.option=undefined;el.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'))}};
+ const i=el.querySelector('.act input');if(i)i.oninput=e=>{const c=slot(id);c.answer=e.target.value;if(c.option&&!c.answer.startsWith(c.option+':')){c.option=undefined;el.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'))}};
  const t=el.querySelector('.top');if(t)t.onclick=()=>{openIds.has(id)?openIds.delete(id):openIds.add(id);el.classList.toggle('open');drawMermaid(el)}}
 function codeBlocks(list){if(!list||!list.length)return'';const S=D.source||{};
  return list.map(c=>{const bad=c.status!=='ok'?T().refBad[c.status]:'',label=c.path+(c.start?':'+c.start+(c.end>c.start?'-'+c.end:''):'');
@@ -232,7 +242,8 @@ function questionCard(q0){const q=NQ(q0),id=q.id,v=V[id]||{},d=document.createEl
  const isBl=q.blocks==='yes';d.className='item'+(v.verdict?' '+v.verdict:'')+(openIds.has(id)?' open':'')+(q.focus?'':' dim');d.style.setProperty('--c',isBl&&q.status==='open'?'var(--bad)':q.status==='answered'?'var(--ok)':'var(--line)');
  const f=(k,t,h)=>h?'<div class="field"><b>'+esc(t)+'</b>'+h+'</div>':'';
  const opts=(q.options||[]).map(o=>'<div class="opt" data-o="'+esc(o.key)+'"><b>'+esc(o.key)+'</b><span>'+esc(o.text)+(o.consequence?' <span class="meta">→ '+esc(o.consequence)+'</span>':'')+'</span></div>').join('');
- const found=(q.found?dev(esc(q.found)):'')+codeBlocks(q.code);
+ const codify=t=>esc(t).replace(/([\w.\\\/-]+\.[A-Za-z0-9]{1,8}:\d+(?:-\d+)?)|\b([A-Za-z_]*[a-z][A-Z][A-Za-z0-9_]*)\b/g,(m)=>'<code>'+m+'</code>');
+ const found=(q.found?dev(codify(q.found)):'')+codeBlocks(q.code);
  const any=q.why||q.found||q.depends||opts||q.diagram||q.owner;
  d.innerHTML='<div class="top"><span class="st">'+(q.n?'<span class="meta">#'+esc(q.n)+'</span> ':'')+esc(q.question)+'</span>'+(isBl?badge(T().blocking,'var(--bad)',true):'')+' '+settledBadge(q)+'</div><div class="body">'+
   f('why',T().whyAsked,esc(q.why))+f('found',T().codeShows,found?'<div class="refs">'+found+'</div>':'')+f('dep',T().dependsOn,esc(q.depends||(isBl?q.blocksWhat:'')))+f('opt',T().options,opts)+f('who',T().who,esc(q.owner))+
@@ -256,6 +267,8 @@ function renderQuestions(){
  document.getElementById('qs').onchange=e=>{qFilter.text=e.target.value;render()};
  const l=document.getElementById('ql');if(!Q.length)l.innerHTML='<p class="empty">'+esc(T().qNone)+'</p>';
  let out=false;Q.slice(0,150).forEach(q=>{if(D.focus&&!q.focus&&!out){out=true;l.insertAdjacentHTML('beforeend','<h2>'+esc(T().outside)+'</h2>')}l.appendChild(questionCard(q))});
+ const oldK=Object.keys(OLD).filter(k=>OLD[k].answer||OLD[k].verdict);
+ if(oldK.length&&!qFilter.text)l.insertAdjacentHTML('beforeend','<h2>'+esc(T().oldTitle)+'</h2><p class="lead">'+esc(T().oldNote)+'</p>'+oldK.map(k=>'<div class="item"><div class="st">'+esc(OLD[k].q||k)+'</div><div class="field"><b>'+esc(T().answer)+'</b>'+esc((OLD[k].verdict?'['+OLD[k].verdict+'] ':'')+(OLD[k].answer||''))+'</div></div>').join(''));
  drawMermaid(l)}
 
 // ---- data model
@@ -342,6 +355,7 @@ function renderEvidence(){
 
 function render(){shell();({overview:renderOverview,system:renderSystem,clarity:renderClarity,questions:renderQuestions,data:renderData,hotspots:renderHotspots,slices:renderSlices,gaps:renderGaps,evidence:renderEvidence})[tab]()}
 
+document.getElementById('clr').onclick=()=>{if(confirm(T().clearAsk)){try{localStorage.removeItem(STORE)}catch(e){}for(const k in V)delete V[k];OLD={};render()}};
 document.getElementById('export').onclick=()=>{
  const out={format:'review-verdicts/3',generated:D.generated,lang,level,slice:D.focus?D.focus.slug:null,verdicts:[]};
  const add=(v,id,rec)=>{const x=V[id];if(x&&(x.verdict||x.answer))out.verdicts.push(Object.assign({view:v,verdict:x.verdict||null,answer:x.answer||null},rec))};
