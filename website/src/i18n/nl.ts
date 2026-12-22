@@ -47,7 +47,7 @@ export const nl = {
       intro: 'Je pakt één verticale Slice tegelijk: eerst begrijpen, dan een vangnet van Characterization Tests bouwen, dan pas herschrijven. Alles wat je leert gaat terug in de Map en de Living Docs.',
       forWho: 'Voor teams die een codebase erven of ontgroeien en die niet in één keer willen herschrijven.',
       plannedNote: 'Vroege versie: alle skills bestaan, maar geen enkele is al bewezen op een echt project. Skills en volgorde kunnen nog veranderen.',
-      v01: { title: 'Versie 0.2 (vroeg)', items: ['Een hoofdlijn van setup tot distill, met een reviewstap en een poort na characterize', 'Zijlijnen voor audit, evolve en status', 'Een Review Bundle die met diagrammen toont waar duidelijkheid ontbreekt, in jouw taal (EN/NL/FR) en niveau, gericht op één Slice', 'Map, Slice Register en Open Questions als vaste artefacten'] },
+      v01: { title: 'Versie 0.3 (vroeg)', items: ['Een hoofdlijn van setup tot distill, met een reviewstap en een poort na characterize', 'Zijlijnen voor audit, evolve en status', 'Een Review Bundle die met diagrammen toont waar duidelijkheid ontbreekt, in jouw taal (EN/NL/FR) en niveau, gericht op één Slice, met exacte codefragmenten en links naar je repository', 'Map, Slice Register en Open Questions als vaste artefacten'] },
     },
   },
   pluginPage: {
@@ -90,7 +90,7 @@ export const nl = {
       setup: step('Setup', 'Eén keer per project, aan het begin.', 'Configuratie met paden en afspraken.', 'Je stelt de plugin in voor de oude Acme Orders-monoliet.'),
       map: step('Map', 'Na setup, voordat je iets verandert.', 'De Map: Contexts met per bewering een bewijsniveau.', 'De Map toont drie Contexts: Catalogus, Bestellingen en Facturatie.'),
       mise: step('Mise-en-place', 'Aan het begin van elke ronde.', 'Eén gekozen Slice, vastgelegd in het Slice Register.', 'Via het interview kies je de Slice "Bestelling annuleren" als Tracer Bullet.'),
-      review: step('Review', 'Na mise-en-place en voor characterize, of wanneer open vragen je ophouden.', 'Een offline pagina in jouw taal en niveau met diagrammen, vragen met opties en gevolgen, en een gereedheidslijst voor de Slice. Jouw antwoorden gaan terug in de documenten.', 'Je kiest Nederlands en analist, ziet twee vragen die characterization blokkeren, beantwoordt ze en exporteert de verdicts.'),
+      review: step('Review', 'Na mise-en-place en voor characterize, of wanneer open vragen je ophouden.', 'Een offline pagina in jouw taal en niveau met diagrammen, vragen met opties en gevolgen, exacte codefragmenten en links naar de repository, en een gereedheidslijst voor de Slice. Ze opent vanzelf in je browser. Jouw antwoorden gaan terug in de documenten.', 'Je kiest Nederlands en analist, ziet twee vragen die characterization blokkeren, beantwoordt ze en exporteert de verdicts.'),
       characterize: step('Characterize', 'Direct nadat de Slice gekozen is.', 'Een vangnet van Characterization Tests. Pas als dat groen is, mag je door.', 'Je legt vast wat annuleren nu doet, ook de rare gevallen.'),
       refactor: step('Refactor', 'Alleen door de poort van characterize.', 'Een herschreven Slice met een groen vangnet en bijgewerkte Living Docs voor de reviewer.', 'Je verplaatst annuleren naar een eigen module met het vangnet groen.'),
       distill: step('Distill', 'Na refactor, voor de PR. Dit is het bestaande distill van ship-of-theseus.', 'Een bijgewerkte Map, Slice Register en Living Docs.', 'De Map noemt annuleren nu als gemoderniseerd en een Open Question is beantwoord.'),

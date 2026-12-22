@@ -18,7 +18,7 @@ The code is the source of truth (ADR 0006 in the marketplace repository). Every 
 | Level | Meaning | Tag |
 | --- | --- | --- |
 | `tested` | a test or run proves it | `<!-- ev: tested tests/OrdersTests.cs::DiscountPerLine -->` |
-| `read` | the code states it literally | `<!-- ev: read src/Orders/Discount.cs:42 -->` |
+| `read` | the code states it literally; refs are exact repo-relative `path:line` or `path:line-line`, never a bare file name | `<!-- ev: read src/Orders/Discount.cs:42 -->` |
 | `inferred` | concluded from several places | `<!-- ev: inferred src/Shipping/Rules.cs:10, src/Shipping/Rules.cs:88 -->` |
 | `to-confirm` | no code settles it (intent, rationale, behaviour outside the repository) | `<!-- ev: to-confirm -->` |
 

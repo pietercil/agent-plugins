@@ -12,7 +12,7 @@ Write `docs/agents/modernization.md` from [modernization.template.md](./moderniz
 
 ### 1. Explore
 
-Read what exists: `docs/agents/modernization.md` (prior run), `docs/agents/documentation.md`, `docs/agents/issue-tracker.md`, `AGENTS.md` / `CLAUDE.md`, `GLOSSARY.md`, `docs/adr/`, `docs/modernization/`. Detect the stack from the build files (solution/project files, `package.json`, `pom.xml`, ...) and list which `${CLAUDE_PLUGIN_ROOT}/references/stacks/` files match.
+Read what exists: `docs/agents/modernization.md` (prior run), `docs/agents/documentation.md`, `docs/agents/issue-tracker.md`, `AGENTS.md` / `CLAUDE.md`, `GLOSSARY.md`, `docs/adr/`, `docs/modernization/`. Detect the git host from `git remote get-url origin` (Azure DevOps, GitHub, GitLab are built in): leave `source-url-template` empty for those, and ask for a template with `{base}`, `{path}`, `{ref}`, `{start}`, `{end}` for any other host. Detect the stack from the build files (solution/project files, `package.json`, `pom.xml`, ...) and list which `${CLAUDE_PLUGIN_ROOT}/references/stacks/` files match.
 
 ### 2. Check the dependencies
 

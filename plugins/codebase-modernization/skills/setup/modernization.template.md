@@ -12,6 +12,7 @@ One `key: value` per line.
 - contexts-path: docs/modernization/contexts/
 - slice-register-path: docs/modernization/slices.md
 - review-path: .modernization/review/
+- source-url-template: {{source-url-template}}
 - audit-modules: {{audit-modules}}
 - stack-references: {{stack-references}}
 

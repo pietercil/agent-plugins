@@ -26,15 +26,17 @@ Read `docs/agents/modernization.md` for the paths; missing: tell the user to run
 
 For each open question in focus that lacks `why`, `found`, `depends`, `options`, `owner` or a sketch, read the code around its `where` and complete the missing fields **in the source document** ([open-questions.md template](../../templates/open-questions.md)), with Evidence tags on every code statement and a `blocks` decision. Questions that sit in a dossier or Context Profile as a bullet stay there; give them a section in `open-questions.md` when they need the full explanation, and link the bullet to it.
 
+Then make the code references exact, focus items first: run `node ${CLAUDE_PLUGIN_ROOT}/scripts/resolve-refs.mjs --apply`. It rewrites unique matches to repo-relative paths and lists the rest (ambiguous, missing, no line, out of range). Settle every listed reference that is in focus by reading the code and fixing the tag in the source document; `read` needs `path:line`, and a claim about a whole file is `inferred`. Hand the doc to the `ship-of-theseus:verifier` when many were wrong. Out-of-focus leftovers stay listed in the page in red.
+
 Then write `<review-path>/narrative.json` so the page speaks the chosen language and level (the script reads it; structure below). It holds your wording only; the facts stay in the documents. Write plain words for `business`, functional words for `analyst`, precise names for `developer`.
 
 ## 3. Build
 
-Done when `<review-path>/index.html` exists.
+Done when `<review-path>/index.html` exists and has opened in the browser.
 
 `node ${CLAUDE_PLUGIN_ROOT}/scripts/build-review.mjs --lang <en|nl|fr> --level <business|analyst|developer> [--slice <name>]`
 
-Add `--doc <file>` for further Living Docs whose statements belong in the evidence map, and `--dbml <path>` when `dbml-path` in `docs/agents/documentation.md` differs from `docs/reference/data-model.dbml`. The script prints what each view holds. Check `.gitignore` covers `review-path`; propose the entry when it does not.
+Add `--doc <file>` for further Living Docs whose statements belong in the evidence map, and `--dbml <path>` when `dbml-path` in `docs/agents/documentation.md` differs from `docs/reference/data-model.dbml`. The script opens the page in the default browser when it is done (`--no-open` skips this; it also stays closed in CI or without a display) and prints the path as a fallback. Questions and evidence show the cited lines as exact snippets (cited lines plus two lines of context, at most 30 lines, from the working tree, with the commit named and "changed since this commit" when the file differs). `developer` opens them, `analyst` collapses them, `business` embeds no code at all. Each reference links to the repository (Azure DevOps, GitHub, GitLab from `git remote`, or `source-url-template` in `docs/agents/modernization.md`) when the commit or branch is on the remote; otherwise only the snippet shows, with the note to push. A page with snippets carries a banner: it contains source code, keep it on this computer. The script prints what each view holds. Check `.gitignore` covers `review-path`; propose the entry when it does not.
 
 ## 4. Hand over
 
