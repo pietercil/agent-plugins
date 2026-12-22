@@ -9,7 +9,7 @@ One section per question, so a reader (and the Review Bundle) gets the whole pic
 - `where`: the document and section where the uncertainty sits.
 - `owner`: who can answer, by role.
 - `why`: what in the code prompted the question.
-- `found`: what the code already shows, with `file:line` references.
+- `found`: what the code already shows, with exact repo-relative `path:line-line` references (the Review Bundle shows these lines as snippets and links).
 - `depends`: which rule, test or Slice step depends on the answer.
 - `options`: the plausible answers, each with what it would mean (`A: ... → consequence`).
 - `answer` and `answered`: filled by a human, never by an agent.

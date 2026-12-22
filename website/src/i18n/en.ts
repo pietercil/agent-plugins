@@ -47,7 +47,7 @@ export const en: Dict = {
       intro: 'You take one vertical Slice at a time: understand first, then build a safety net of Characterization Tests, and only then rewrite. Everything you learn flows back into the Map and the Living Docs.',
       forWho: 'For teams that inherit or outgrow a codebase and do not want a big-bang rewrite.',
       plannedNote: 'Early version: all skills exist, but none has been proven on a real project yet. Skills and order may still change.',
-      v01: { title: 'Version 0.2 (early)', items: ['A main line from setup to distill, with a review step and a gate after characterize', 'Side lines for audit, evolve and status', 'A Review Bundle that shows in diagrams where clarity is missing, in your language (EN/NL/FR) and level, focused on one Slice', 'Map, Slice Register and Open Questions as fixed artefacts'] },
+      v01: { title: 'Version 0.3 (early)', items: ['A main line from setup to distill, with a review step and a gate after characterize', 'Side lines for audit, evolve and status', 'A Review Bundle that shows in diagrams where clarity is missing, in your language (EN/NL/FR) and level, focused on one Slice, with exact code snippets and links to your repository', 'Map, Slice Register and Open Questions as fixed artefacts'] },
     },
   },
   pluginPage: {
@@ -90,7 +90,7 @@ export const en: Dict = {
       setup: step('Setup', 'Once per project, at the start.', 'Configuration with paths and agreements.', 'You configure the plugin for the old Acme Orders monolith.'),
       map: step('Map', 'After setup, before you change anything.', 'The Map: Contexts with an evidence level on every claim.', 'The Map shows three Contexts: Catalogue, Orders and Invoicing.'),
       mise: step('Mise-en-place', 'At the start of every round.', 'One chosen Slice, recorded in the Slice Register.', 'Through the interview you pick the Slice "Cancel an order" as the Tracer Bullet.'),
-      review: step('Review', 'After mise-en-place and before characterize, or whenever open questions hold you up.', 'An offline page in your language and level with diagrams, questions with options and consequences, and a readiness checklist for the Slice. Your answers flow back into the documents.', 'You pick English and analyst, see two questions that block characterization, answer them and export the verdicts.'),
+      review: step('Review', 'After mise-en-place and before characterize, or whenever open questions hold you up.', 'An offline page in your language and level with diagrams, questions with options and consequences, exact code snippets and links to the repository, and a readiness checklist for the Slice. It opens in your browser by itself. Your answers flow back into the documents.', 'You pick English and analyst, see two questions that block characterization, answer them and export the verdicts.'),
       characterize: step('Characterize', 'Right after the Slice is chosen.', 'A safety net of Characterization Tests. Only when it is green may you continue.', 'You pin down what cancelling does today, odd cases included.'),
       refactor: step('Refactor', 'Only through the characterize gate.', 'A rewritten Slice with the safety net green, and updated Living Docs for the reviewer.', 'You move cancelling into its own module with the safety net green.'),
       distill: step('Distill', 'After refactor, before the PR. This is the existing distill from ship-of-theseus.', 'An updated Map, Slice Register and Living Docs.', 'The Map now lists cancelling as modernized and an Open Question is answered.'),

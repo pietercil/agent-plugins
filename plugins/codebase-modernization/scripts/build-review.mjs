@@ -1,11 +1,14 @@
 #!/usr/bin/env node
 // Builds the Review Bundle: one self-contained, offline HTML page with views over the modernization files.
 // Usage: node build-review.mjs [--root <repo>] [--out <file>] [--lang en|nl|fr] [--level business|analyst|developer]
-//                              [--slice <name>] [--narrative <file.json>] [--dbml <path>] [--doc <extra.md> ...]
+//                              [--slice <name>] [--narrative <file.json>] [--dbml <path>] [--doc <extra.md> ...] [--no-open]
+// After building, the page opens in the default browser (not in CI or without a display); --no-open skips that.
 // Reads docs/modernization/{map.md,open-questions.md,slices.md,contexts/*.md,slices/*.md} (paths overridable).
 // No network, no dependencies. Never reads anything outside the repository.
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from 'node:fs';
 import { dirname, join, relative, resolve, basename } from 'node:path';
+import { execFile } from 'node:child_process';
+import { gitFiles, parseRef, resolveRef, fileLines, snippet, modifiedPaths, sourceInfo, makeUrl } from './refs.mjs';
 
 const args = process.argv.slice(2);
 const opt = (name, dflt) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : dflt; };
@@ -260,7 +263,6 @@ const dbml = dbmlText ? parseDbml(dbmlText) : { tables: [], refs: [] };
 dbml.tables.forEach((t) => { t.focus = !focusSlice || scopeTokens.some((tok) => tok.includes(t.name.toLowerCase()) || t.name.toLowerCase().includes(tok)); });
 const dbmlSource = dbmlText ? (dbmlText.match(/^\s*\/\/\s*source:\s*(.*)$/m) || [])[1] || '' : '';
 
-evidence.forEach((e) => { e.focus = !focusSlice || (focusSlice.dossier && e.doc === focusSlice.dossier) || inFocus(e.statement, e.refs.join(' '), e.doc); });
 hotspots.forEach((h) => { h.focus = !focusSlice || inFocus(h.file); });
 contexts.forEach((c) => { c.focus = !focusSlice || focusSlice.context.toLowerCase().includes(c.name.toLowerCase()); });
 
@@ -268,7 +270,35 @@ let narrative = {};
 const np = narrativePath || join(dirname(out), 'narrative.json');
 if (existsSync(resolve(root, np))) { try { narrative = JSON.parse(readFileSync(resolve(root, np), 'utf8')); } catch (e) { console.error(`narrative file is not valid JSON: ${e.message}`); process.exit(1); } }
 
+// ---------- Code references: exact paths, snippets, links ----------
+const settings = read('docs/agents/modernization.md') || '';
+const tplSetting = (settings.match(/^\s*[-*]?\s*source-url-template\s*:\s*`?([^`\n]+?)`?\s*$/mi) || [])[1] || '';
+const idx = gitFiles(root), src = sourceInfo(root, tplSetting), dirty = modifiedPaths(root);
+const withCode = level !== 'business';
+let snippetBudget = 1500;
+const codeOf = (raws, wantSnippet) => raws.map((raw) => {
+  const p = parseRef(raw), r = resolveRef(p, idx);
+  if (r.status === 'text') return null;
+  const c = { ref: raw, path: r.path, start: p.start, end: p.end, status: r.status };
+  if (r.status === 'ambiguous') c.cands = r.cands;
+  if (r.status !== 'ok') return c;
+  const lines = fileLines(root, r.path);
+  if (!p.start) { c.status = 'noline'; } else if (lines && p.end > lines.length) { c.status = 'outofrange'; }
+  c.url = makeUrl(src, r.path, p.start, p.end);
+  c.modified = dirty.has(r.path);
+  if (withCode && wantSnippet && lines && p.start && c.status === 'ok' && snippetBudget-- > 0) c.snip = snippet(lines, p.start, p.end);
+  return c;
+}).filter(Boolean);
+const REFRE = /([\w.\\/-]+\.[A-Za-z0-9]{1,8}):(\d+)(?:-(\d+))?/g;
+evidence.forEach((e) => { e.focus = !focusSlice || (focusSlice.dossier && e.doc === focusSlice.dossier) || inFocus(e.statement, e.refs.join(' '), e.doc); });
+evidence.forEach((e) => { e.code = codeOf(e.refs, e.focus && (e.refs.length <= 3)); });
+questions.forEach((q) => {
+  const raws = [...new Set([...(q.found || '').matchAll(REFRE), ...(q.question || '').matchAll(REFRE)].map((m) => m[0]))];
+  q.code = codeOf(raws, q.focus);
+});
+
 const data = {
+  source: { kind: src.kind, mode: src.mode, ref: src.mode === 'commit' ? src.short : src.ref, branch: src.branch, commit: src.short }, snippets: withCode,
   generated: new Date().toISOString().slice(0, 10), lang, level, narrative,
   focus: focusSlice ? { slug: focusSlice.slug, name: focusSlice.name, context: focusSlice.context, goal: focusSlice.goal, tokens: focusSlice.tokens } : null,
   contexts, profiles, hotspots, evidence, questions,
@@ -281,4 +311,9 @@ const mermaid = read2('../vendor/mermaid.min.js').replace(/<\/script/gi, '<\\/sc
 const html = read2('./review.template.html').replace('__DATA__', () => json).replace('/*__MERMAID__*/', () => mermaid);
 mkdirSync(dirname(out), { recursive: true });
 writeFileSync(out, html);
+const wantOpen = !args.includes('--no-open') && !process.env.CI && (process.platform !== 'linux' || process.env.DISPLAY || process.env.WAYLAND_DISPLAY);
+if (wantOpen) {
+  const [cmd, a] = process.platform === 'win32' ? ['cmd', ['/c', 'start', '""', out]] : process.platform === 'darwin' ? ['open', [out]] : ['xdg-open', [out]];
+  try { execFile(cmd, a, { windowsVerbatimArguments: true }, () => {}).unref(); } catch { /* the path is printed below */ }
+}
 console.log(`${relative(root, out)}: ${lang}/${level}${focusSlice ? ` slice "${focusSlice.name}"` : ''}: ${contexts.length} contexts, ${questions.length} questions (${questions.filter((q) => q.status === 'open').length} open), ${evidence.length} statements, ${slices.length} slices, ${dbml.tables.length} tables, ${hotspots.length} hotspots`);

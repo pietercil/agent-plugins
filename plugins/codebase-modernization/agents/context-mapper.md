@@ -14,7 +14,7 @@ The Context name, its build units (paths), the domain checklists, the stack refe
 
 1. Walk the domain checklists in order. For each item, search the Context's code until you hold a file and line, or have searched the names and values it mentions and found nothing.
 2. Fill every section of the Context Profile template. A section you could not fill says `(none found)` plus what you searched.
-3. Tag every statement with an Evidence Level (`<!-- ev: <level> <ref> -->`): `read` for what a file states, `inferred` for conclusions from several places (cite all), `to-confirm` for what only a human knows. `tested` applies only when you point at an existing test.
+3. Tag every statement with an Evidence Level (`<!-- ev: <level> <ref> -->`): `read` for what a file states (cite exact repo-relative `path:line` or `path:line-line`; a claim about a whole file or structure is `inferred`), `inferred` for conclusions from several places (cite all), `to-confirm` for what only a human knows. `tested` applies only when you point at an existing test.
 4. Compare the Context against each Target Profile principle and fill "Gaps against the Target Profile".
 5. Collect questions the code cannot settle as Open Questions with the place they matter. Do not guess. Give each one the fields of the Open Questions template where the code supports them: `why`, `found` (with references), `depends`, `options` with consequences, `owner`, and whether it `blocks` characterization.
 
