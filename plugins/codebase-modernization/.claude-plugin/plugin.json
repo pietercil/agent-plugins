@@ -1,6 +1,6 @@
 {
   "name": "codebase-modernization",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Modernizes a legacy codebase one vertical Slice at a time, building the documentation as it goes: map, characterize, refactor, and later evolve to new technology.",
   "author": {
     "name": "pietercil"

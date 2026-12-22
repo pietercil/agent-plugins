@@ -27,6 +27,7 @@ Rules:
 - Tag the weakest level the evidence supports. A conclusion from several places is `inferred`, even when it feels certain.
 - Mark every `to-confirm` statement visibly too, with "(to confirm)" at its end, so readers see it. A human answers it; the answer replaces the statement and its tag.
 - A statement without a tag has not been verified.
+- A human's confirmation is recorded beside the tag as `<!-- ok: 2026-12-22 -->` and never changes the level (ADR 0007 in the marketplace repository). The `verifier` ignores the marker; the aim is a test that turns the statement into `tested`.
 - Write only statements you can tag. When the code is silent and the point matters, write the `to-confirm` statement instead of omitting it.
 
 ## Data model as `.dbml`

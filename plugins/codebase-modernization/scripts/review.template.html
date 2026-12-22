@@ -3,128 +3,341 @@
 <title>Review Bundle</title>
 <style>
 :root{--brand:#eca900;--bg:#f8f8f8;--panel:#fff;--line:#d9d9d9;--fg:#222;--dim:#545454;--ok:#4f7a45;--bad:#c73434;
---tested:#4f7a45;--read:#3b5c9e;--inferred:#9a6e00;--to-confirm:#c73434;--untagged:#6b6b6b;
---low:#4f7a45;--medium:#9a6e00;--high:#c73434;--unknown:#6b6b6b;
+--tested:#4f7a45;--read:#3b5c9e;--inferred:#9a6e00;--to-confirm:#c73434;--untagged:#8a8a8a;
+--low:#4f7a45;--medium:#9a6e00;--high:#c73434;--unknown:#8a8a8a;--ext:#3b5c9e;
 --f:"Manrope","Segoe UI",system-ui,sans-serif;--m:"JetBrains Mono",ui-monospace,Consolas,monospace}
 @media(prefers-color-scheme:dark){:root{--bg:#1c1c1c;--panel:#262626;--line:#404040;--fg:#f3f3f3;--dim:#c4c4c4;--ok:#8fbf82;--bad:#ff6b6b;
---tested:#8fbf82;--read:#86a6e8;--inferred:#eca900;--to-confirm:#ff6b6b;--untagged:#9a9a9a;--low:#8fbf82;--medium:#eca900;--high:#ff6b6b;--unknown:#9a9a9a}}
+--tested:#8fbf82;--read:#86a6e8;--inferred:#eca900;--to-confirm:#ff6b6b;--untagged:#9a9a9a;--low:#8fbf82;--medium:#eca900;--high:#ff6b6b;--unknown:#9a9a9a;--ext:#86a6e8}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 var(--f)}
-header{display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--panel);position:sticky;top:0;z-index:3;flex-wrap:wrap}
-header svg{width:28px;height:28px}h1{font-size:17px;margin:0;flex:1}h1 small{font-weight:400;color:var(--dim)}
-button{font:inherit;border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:4px;padding:4px 10px;cursor:pointer}
+header{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--panel);position:sticky;top:0;z-index:5;flex-wrap:wrap}
+header svg{width:28px;height:28px}h1{font-size:17px;margin:0;flex:1;min-width:10rem}h1 small{font-weight:400;color:var(--dim)}
+button,select{font:inherit;border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:4px;padding:4px 10px;cursor:pointer}
 button.primary{background:var(--brand);border-color:var(--brand);color:#222;font-weight:600}
-nav{display:flex;gap:4px;padding:8px 16px 0;border-bottom:1px solid var(--line);background:var(--panel);flex-wrap:wrap}
-nav button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none}nav button.on{border-bottom-color:var(--brand);font-weight:600}
+nav{display:flex;gap:2px;padding:6px 16px 0;border-bottom:1px solid var(--line);background:var(--panel);overflow-x:auto;position:sticky;top:49px;z-index:4}
+nav button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;white-space:nowrap}nav button.on{border-bottom-color:var(--brand);font-weight:600}
 nav .n{color:var(--dim);font-size:12px}
-main{padding:12px 16px 48px;max-width:64rem;margin:0 auto}.bar{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
-.chip{border-left:4px solid var(--c)}.chip.off{opacity:.4}
-h2{font-family:var(--m);font-size:13px;color:var(--dim);margin:20px 0 6px}
+main{padding:14px 16px 64px;max-width:72rem;margin:0 auto}
+h2{font-size:16px;margin:22px 0 6px}h3{font-size:14px;margin:14px 0 4px}
+.lead{color:var(--dim);margin:2px 0 12px;max-width:52rem}.meta{font:12px var(--m);color:var(--dim)}
+.banner{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--brand);border-radius:4px;padding:8px 12px;margin:0 0 12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:10px;margin:8px 0}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:10px 12px}.stat b{display:block;font-size:26px;line-height:1.1}.stat span{color:var(--dim);font-size:13px}
+.bar{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0;align-items:center}
+.chip{border-left:4px solid var(--c,var(--line))}.chip.off{opacity:.4}
+.badge{display:inline-block;font:600 11px var(--m);padding:1px 6px;border-radius:3px;border:1px solid var(--c,var(--line));color:var(--c,var(--dim));white-space:nowrap}
+.badge.fill{background:var(--c);color:#fff;border-color:var(--c)}
 .item{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--c,var(--line));border-radius:4px;padding:8px 12px;margin:6px 0}
-.item.wrong{outline:2px solid var(--bad)}.item.ok{outline:2px solid var(--ok)}
-.top{display:flex;gap:8px;align-items:baseline}.lvl{font:600 11px var(--m);color:var(--c);text-transform:uppercase;white-space:nowrap}
-.st{flex:1}.meta{font:12px var(--m);color:var(--dim);margin-top:2px}.refs{display:none;word-break:break-all}
-.item:hover .refs,.item:focus-within .refs{display:block}
-.act{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap;align-items:center}
-.act input{flex:1;min-width:12rem;font:inherit;padding:4px 8px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--fg)}
+.item.wrong{outline:2px solid var(--bad)}.item.ok{outline:2px solid var(--ok)}.item.dim{opacity:.55}
+.top{display:flex;gap:8px;align-items:baseline;cursor:pointer}.top .st{flex:1}.lvl{font:600 11px var(--m);color:var(--c);text-transform:uppercase;white-space:nowrap}
+.body{display:none;margin-top:8px;border-top:1px dashed var(--line);padding-top:8px}.item.open>.body{display:block}
+.field{margin:6px 0}.field>b{display:block;font:600 11px var(--m);color:var(--dim);text-transform:uppercase}
+.refs{font:12px var(--m);color:var(--dim);word-break:break-all}
+.opt{display:flex;gap:8px;margin:4px 0;padding:4px 8px;border:1px solid var(--line);border-radius:4px;cursor:pointer}.opt:hover{border-color:var(--brand)}.opt b{color:var(--brand)}
+.act{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;align-items:center}
+.act input,input.q{flex:1;min-width:12rem;font:inherit;padding:4px 8px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--fg)}
+input.q{width:100%;padding:6px 10px;background:var(--panel)}
 .act button.sel{background:var(--fg);color:var(--bg)}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:10px}.col h3{font:600 12px var(--m);color:var(--dim);margin:0 0 6px;text-transform:uppercase}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:6px 10px;margin:6px 0;font-size:14px}
-svg.graph{width:100%;height:auto;background:var(--panel);border:1px solid var(--line);border-radius:4px}
-svg.graph text{fill:var(--fg);font:12px var(--f)}svg.graph .e{stroke:var(--dim);stroke-width:1.4;fill:none;opacity:.7}
-.empty{color:var(--dim);padding:24px 0}
-.tbl{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--c,var(--brand));border-radius:4px;padding:6px 10px;margin:6px 0;font:13px var(--m)}
-.tbl b{font-family:var(--f);font-size:14px}.tbl .col{display:flex;gap:8px;justify-content:space-between}.tbl .t{color:var(--dim)}.tbl .k{color:var(--brand)}
+.mermaid{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:8px;overflow:auto;text-align:center;min-height:3rem}.mermaid svg{max-width:100%;height:auto}
+.mermaid.small{margin-top:6px}pre.err{text-align:left;white-space:pre-wrap;color:var(--dim);font:12px var(--m)}
+.lv-business .dev,.lv-business .ana,.lv-analyst .dev{display:none}
+.stack{display:flex;height:16px;border-radius:3px;overflow:hidden;background:var(--line);min-width:6rem}.stack i{display:block;height:100%}
+.row{display:grid;grid-template-columns:minmax(9rem,16rem) 1fr auto;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}.row.dim{opacity:.5}
+.pin{cursor:pointer}
 .tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr));gap:0 12px;align-items:start}
-input.q{width:100%;font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:4px;background:var(--panel);color:var(--fg);margin:6px 0}
+.tbl{border-top:4px solid var(--c,var(--brand));font:13px var(--m)}.tbl b{font-family:var(--f);font-size:14px}.tbl .col{display:flex;gap:8px;justify-content:space-between}.tbl .t{color:var(--dim)}.tbl .k{color:var(--brand)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:10px}.col h3{font:600 12px var(--m);color:var(--dim);margin:0 0 6px;text-transform:uppercase}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:8px 10px;margin:6px 0}
+.check{display:flex;gap:8px;align-items:baseline;margin:2px 0}.dot{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none;position:relative;top:1px}
+.matrix{border-collapse:collapse;font-size:13px}.matrix th,.matrix td{border:1px solid var(--line);padding:4px 6px;text-align:center}.matrix th:first-child{text-align:left}
+.matrix td.g{cursor:pointer;background:var(--c);color:#fff}
+.empty{color:var(--dim);padding:20px 0}
+svg.tm text{font:11px var(--f);fill:#fff;pointer-events:none}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;margin:6px 0}.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--c);margin-right:5px}
 </style></head><body>
 <header><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="4" fill="#eca900"/><path d="M6 20h20l-3 6H9zM15 6v12l8-3z" fill="#222"/></svg>
-<h1>Review Bundle <small id="gen"></small></h1><button class="primary" id="export">Export verdicts.json</button></header>
+<h1><span id="ttl"></span> <small id="gen"></small></h1>
+<select id="lang" aria-label="language"><option value="en">English</option><option value="nl">Nederlands</option><option value="fr">Français</option></select>
+<select id="lvl" aria-label="level"></select>
+<button class="primary" id="export"></button></header>
 <nav id="tabs"></nav><main id="view"></main>
 <script id="data" type="application/json">__DATA__</script>
+<script>/*__MERMAID__*/</script>
 <script>
 const D=JSON.parse(document.getElementById('data').textContent);
-const V={};            // verdicts by id
-const off=new Set();   // hidden evidence levels
-let tab=(TABK=>TABK.includes(location.hash.slice(1))?location.hash.slice(1):'map')(['map','data','questions','slices','evidence']);
-const LV=['tested','read','inferred','to-confirm','untagged'];
-const TABS=[['map','Map',D.contexts.length],['data','Data map',D.dbml.tables.length],['questions','Open Questions',D.questions.length],['slices','Slices',D.slices.length],['evidence','Evidence map',D.evidence.length]];
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const slot=id=>V[id]=V[id]||{};
-const view=document.getElementById('view');
-document.getElementById('gen').textContent='· generated '+D.generated;
+const I={
+en:{title:'Review Bundle',export:'Export verdicts.json',level:'Level',levels:{business:'Business',analyst:'Analyst',developer:'Developer'},
+ tabs:{overview:'Overview',system:'System map',clarity:'Clarity',questions:'Questions',data:'Data model',hotspots:'Hotspots',slices:'Slices',gaps:'Target gap',evidence:'Evidence'},
+ focus:'Focus on Slice',whole:'Whole repository: no Slice chosen yet',outside:'Outside this Slice',show:'show',hide:'hide',ok:'ok',wrong:'wrong',answer:'your answer',correction:'correction',details:'details',
+ lv:{tested:'tested',read:'read',inferred:'inferred','to-confirm':'to confirm',untagged:'unchecked'},
+ lvx:{tested:'Proven by a test',read:'Stated literally in the code',inferred:'Concluded from several places','to-confirm':'Only a human can confirm',untagged:'Not checked yet'},
+ risk:{low:'low risk',medium:'medium risk',high:'high risk',unknown:'risk unknown'},
+ humanOk:'confirmed by a human',aim:'aim: pin it with a unit or integration test',answered:'answered',settled:'settled',blocking:'blocks characterization',nonBlocking:'does not block',open:'open',
+ whyAsked:'Why this is asked',codeShows:'What the code shows',dependsOn:'What depends on it',options:'Possible answers and what they mean',who:'Who can answer',sketch:'Sketch',missing:'No explanation written yet. Ask Claude to run /codebase-modernization:review again.',
+ refs:'code references',noRefs:'no code reference',statements:'statements',
+ ovIntro:'This page helps you decide where clarity is still missing before tests are written and code is refactored.',ovStart:'Start here: questions that block characterization',ovNone:'No blocking questions. The Slice can be characterized.',
+ ovLegend:'How sure are we about a statement?',ovHuman:'A human answer is a stepping stone, not proof: the goal is that a test pins it.',
+ stCtx:'Contexts',stQ:'open questions',stBlock:'blocking',stSlices:'Slices',stStmt:'statements',
+ sysTitle:'How the system hangs together',sysLead:'Boxes are deployable parts (Contexts), cylinders are outside systems. A dotted line means we are not sure the connection is real or complete: that is where clarity is needed.',sysUnclear:'Connections we are not sure about',sysSize:'lines',sysNone:'No Contexts found. Run /codebase-modernization:map.',
+ clTitle:'Where is our knowledge solid?',clLead:'Each bar shows how the statements about a Context are backed: green is tested or read in code, amber is inferred, red needs a human. The pins are open questions.',
+ qTitle:'Open questions',qLead:'Answer or correct directly. Questions marked as blocking must be settled before characterization tests can be written.',qFilter:'search questions',qAll:'all',qNone:'No questions here.',
+ dTitle:'Data model',dLead:'Tables and relations as found in the generated schema.',dNone:'No data model found. Generate the .dbml first (ship-of-theseus document, Reference).',dSource:'Source',dFilter:'filter tables or columns',
+ hTitle:'Hotspots',hLead:'Large files that change often are where effort and risk concentrate. Area is file size, colour is how often it changed.',hNone:'No hotspot table in the Map.',hCommits:'commits',
+ sTitle:'Slices and readiness',sLead:'A Slice is ready for characterization when its seams, fixtures and answers are in place.',sNone:'No Slices registered yet. Run /codebase-modernization:mise-en-place.',
+ rScope:'Scope defined',rSeams:'Seams identified',rFix:'Fixtures supplied by a human',rRules:'Business rules extracted',rTests:'Characterization tests',rQ:'Blocking questions answered',rNext:'Next step',
+ nextQ:'Answer the blocking questions',nextFix:'Ask a human for fixtures',nextChar:'Run /codebase-modernization:characterize',nextRef:'Run /codebase-modernization:refactor',nextDone:'Distill and finish',nextScope:'Run /codebase-modernization:mise-en-place',
+ gTitle:'Distance to the Target Profile',gLead:'Rows are Contexts, columns are principles. A coloured cell is a gap; click it to read the details.',gNone:'No gap tables found in the Context Profiles.',
+ eTitle:'Evidence map',eLead:'Every statement in the documents, coloured by how well it is backed. Click a statement to see where it comes from.',eNone:'No statements found.'},
+nl:{title:'Reviewpakket',export:'Exporteer verdicts.json',level:'Niveau',levels:{business:'Business',analyst:'Analist',developer:'Developer'},
+ tabs:{overview:'Overzicht',system:'Systeemkaart',clarity:'Duidelijkheid',questions:'Vragen',data:'Datamodel',hotspots:'Hotspots',slices:'Slices',gaps:'Doelkloof',evidence:'Bewijs'},
+ focus:'Focus op Slice',whole:'Hele repository: nog geen Slice gekozen',outside:'Buiten deze Slice',show:'toon',hide:'verberg',ok:'ok',wrong:'fout',answer:'jouw antwoord',correction:'correctie',details:'details',
+ lv:{tested:'getest',read:'gelezen',inferred:'afgeleid','to-confirm':'te bevestigen',untagged:'niet nagekeken'},
+ lvx:{tested:'Bewezen door een test',read:'Letterlijk in de code gelezen',inferred:'Afgeleid uit meerdere plaatsen','to-confirm':'Enkel een mens kan dit bevestigen',untagged:'Nog niet nagekeken'},
+ risk:{low:'laag risico',medium:'middel risico',high:'hoog risico',unknown:'risico onbekend'},
+ humanOk:'bevestigd door een mens',aim:'doel: vastleggen met een unit- of integratietest',answered:'beantwoord',settled:'vastgesteld',blocking:'blokkeert characterization',nonBlocking:'blokkeert niet',open:'open',
+ whyAsked:'Waarom dit gevraagd wordt',codeShows:'Wat de code toont',dependsOn:'Wat ervan afhangt',options:'Mogelijke antwoorden en wat ze betekenen',who:'Wie kan antwoorden',sketch:'Schets',missing:'Nog geen uitleg geschreven. Vraag Claude om /codebase-modernization:review opnieuw uit te voeren.',
+ refs:'code-verwijzingen',noRefs:'geen code-verwijzing',statements:'beweringen',
+ ovIntro:'Deze pagina helpt je te beslissen waar nog duidelijkheid ontbreekt voordat er tests worden geschreven en code wordt herwerkt.',ovStart:'Begin hier: vragen die characterization blokkeren',ovNone:'Geen blokkerende vragen. De Slice kan gekarakteriseerd worden.',
+ ovLegend:'Hoe zeker zijn we van een bewering?',ovHuman:'Een menselijk antwoord is een opstap, geen bewijs: het doel is dat een test het vastlegt.',
+ stCtx:'Contexts',stQ:'open vragen',stBlock:'blokkerend',stSlices:'Slices',stStmt:'beweringen',
+ sysTitle:'Hoe het systeem in elkaar zit',sysLead:'Vakken zijn inzetbare onderdelen (Contexts), cilinders zijn externe systemen. Een stippellijn betekent dat we niet zeker zijn dat de verbinding echt of volledig is: daar is duidelijkheid nodig.',sysUnclear:'Verbindingen waar we niet zeker van zijn',sysSize:'regels',sysNone:'Geen Contexts gevonden. Voer /codebase-modernization:map uit.',
+ clTitle:'Waar staat onze kennis stevig?',clLead:'Elke balk toont hoe de beweringen over een Context onderbouwd zijn: groen is getest of in de code gelezen, amber is afgeleid, rood vraagt een mens. De spelden zijn open vragen.',
+ qTitle:'Open vragen',qLead:'Beantwoord of corrigeer meteen. Vragen die blokkeren moeten beslist zijn voordat characterization-tests geschreven kunnen worden.',qFilter:'zoek vragen',qAll:'alle',qNone:'Hier zijn geen vragen.',
+ dTitle:'Datamodel',dLead:'Tabellen en relaties zoals gevonden in het gegenereerde schema.',dNone:'Geen datamodel gevonden. Genereer eerst het .dbml (ship-of-theseus document, Reference).',dSource:'Bron',dFilter:'filter tabellen of kolommen',
+ hTitle:'Hotspots',hLead:'Grote bestanden die vaak wijzigen zijn waar inspanning en risico samenkomen. Oppervlak is de bestandsgrootte, kleur is hoe vaak het wijzigde.',hNone:'Geen hotspot-tabel in de Map.',hCommits:'commits',
+ sTitle:'Slices en gereedheid',sLead:'Een Slice is klaar voor characterization wanneer seams, fixtures en antwoorden aanwezig zijn.',sNone:'Nog geen Slices geregistreerd. Voer /codebase-modernization:mise-en-place uit.',
+ rScope:'Scope bepaald',rSeams:'Seams geïdentificeerd',rFix:'Fixtures aangeleverd door een mens',rRules:'Business rules uitgewerkt',rTests:'Characterization tests',rQ:'Blokkerende vragen beantwoord',rNext:'Volgende stap',
+ nextQ:'Beantwoord de blokkerende vragen',nextFix:'Vraag een mens om fixtures',nextChar:'Voer /codebase-modernization:characterize uit',nextRef:'Voer /codebase-modernization:refactor uit',nextDone:'Distilleer en rond af',nextScope:'Voer /codebase-modernization:mise-en-place uit',
+ gTitle:'Afstand tot het Target Profile',gLead:'Rijen zijn Contexts, kolommen zijn principes. Een gekleurde cel is een kloof; klik erop voor de details.',gNone:'Geen kloof-tabellen gevonden in de Context Profiles.',
+ eTitle:'Bewijskaart',eLead:'Elke bewering in de documenten, gekleurd naar hoe goed ze onderbouwd is. Klik op een bewering om te zien waar ze vandaan komt.',eNone:'Geen beweringen gevonden.'},
+fr:{title:'Paquet de revue',export:'Exporter verdicts.json',level:'Niveau',levels:{business:'Métier',analyst:'Analyste',developer:'Développeur'},
+ tabs:{overview:'Aperçu',system:'Carte du système',clarity:'Clarté',questions:'Questions',data:'Modèle de données',hotspots:'Points chauds',slices:'Slices',gaps:'Écart à la cible',evidence:'Preuves'},
+ focus:'Focus sur la Slice',whole:'Tout le dépôt : aucune Slice choisie',outside:'Hors de cette Slice',show:'afficher',hide:'masquer',ok:'ok',wrong:'faux',answer:'votre réponse',correction:'correction',details:'détails',
+ lv:{tested:'testé',read:'lu',inferred:'déduit','to-confirm':'à confirmer',untagged:'non vérifié'},
+ lvx:{tested:'Prouvé par un test',read:'Lu littéralement dans le code',inferred:'Déduit de plusieurs endroits','to-confirm':'Seul un humain peut confirmer',untagged:'Pas encore vérifié'},
+ risk:{low:'risque faible',medium:'risque moyen',high:'risque élevé',unknown:'risque inconnu'},
+ humanOk:'confirmé par un humain',aim:'objectif : le figer par un test unitaire ou d’intégration',answered:'répondu',settled:'établi',blocking:'bloque la caractérisation',nonBlocking:'ne bloque pas',open:'ouvert',
+ whyAsked:'Pourquoi cette question',codeShows:'Ce que montre le code',dependsOn:'Ce qui en dépend',options:'Réponses possibles et leurs conséquences',who:'Qui peut répondre',sketch:'Schéma',missing:'Pas encore d’explication. Demandez à Claude de relancer /codebase-modernization:review.',
+ refs:'références de code',noRefs:'aucune référence de code',statements:'affirmations',
+ ovIntro:'Cette page vous aide à décider où il manque encore de la clarté avant d’écrire des tests et de remanier le code.',ovStart:'Commencez ici : les questions qui bloquent la caractérisation',ovNone:'Aucune question bloquante. La Slice peut être caractérisée.',
+ ovLegend:'Quel est notre degré de certitude sur une affirmation ?',ovHuman:'Une réponse humaine est un tremplin, pas une preuve : l’objectif est qu’un test la fige.',
+ stCtx:'Contexts',stQ:'questions ouvertes',stBlock:'bloquantes',stSlices:'Slices',stStmt:'affirmations',
+ sysTitle:'Comment le système s’articule',sysLead:'Les cases sont des parties déployables (Contexts), les cylindres des systèmes externes. Un trait pointillé signifie que nous ne sommes pas sûrs que le lien soit réel ou complet : c’est là qu’il faut de la clarté.',sysUnclear:'Liens dont nous ne sommes pas sûrs',sysSize:'lignes',sysNone:'Aucun Context trouvé. Lancez /codebase-modernization:map.',
+ clTitle:'Où notre connaissance est-elle solide ?',clLead:'Chaque barre montre comment les affirmations sur un Context sont étayées : vert = testé ou lu dans le code, ambre = déduit, rouge = demande un humain. Les épingles sont des questions ouvertes.',
+ qTitle:'Questions ouvertes',qLead:'Répondez ou corrigez directement. Les questions bloquantes doivent être tranchées avant d’écrire les tests de caractérisation.',qFilter:'chercher une question',qAll:'toutes',qNone:'Aucune question ici.',
+ dTitle:'Modèle de données',dLead:'Tables et relations telles que trouvées dans le schéma généré.',dNone:'Aucun modèle de données. Générez d’abord le .dbml (ship-of-theseus document, Reference).',dSource:'Source',dFilter:'filtrer tables ou colonnes',
+ hTitle:'Points chauds',hLead:'Les gros fichiers souvent modifiés concentrent l’effort et le risque. La surface est la taille du fichier, la couleur la fréquence des modifications.',hNone:'Pas de tableau de points chauds dans la Map.',hCommits:'commits',
+ sTitle:'Slices et préparation',sLead:'Une Slice est prête pour la caractérisation quand ses seams, fixtures et réponses sont en place.',sNone:'Aucune Slice enregistrée. Lancez /codebase-modernization:mise-en-place.',
+ rScope:'Périmètre défini',rSeams:'Seams identifiés',rFix:'Fixtures fournies par un humain',rRules:'Règles métier extraites',rTests:'Tests de caractérisation',rQ:'Questions bloquantes résolues',rNext:'Étape suivante',
+ nextQ:'Répondez aux questions bloquantes',nextFix:'Demandez des fixtures à un humain',nextChar:'Lancez /codebase-modernization:characterize',nextRef:'Lancez /codebase-modernization:refactor',nextDone:'Distillez et terminez',nextScope:'Lancez /codebase-modernization:mise-en-place',
+ gTitle:'Distance au Target Profile',gLead:'Les lignes sont des Contexts, les colonnes des principes. Une cellule colorée est un écart ; cliquez pour les détails.',gNone:'Aucun tableau d’écarts dans les Context Profiles.',
+ eTitle:'Carte des preuves',eLead:'Chaque affirmation des documents, colorée selon son degré d’étayage. Cliquez pour voir son origine.',eNone:'Aucune affirmation trouvée.'}};
+let lang=D.lang,level=D.level,tab='overview',qFilter={mode:'all',ctx:'',text:''},dq='';
+const V={},off=new Set(),openIds=new Set(),T=()=>I[lang],LV=['tested','read','inferred','to-confirm','untagged'];
+const TABK=['overview','system','clarity','questions','data','hotspots','slices','gaps','evidence'];
+if(TABK.includes(location.hash.slice(1)))tab=location.hash.slice(1);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const slot=id=>V[id]=V[id]||{};const view=document.getElementById('view');
+const cssv=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim()||'#888';
+const N=D.narrative||{};
+const NQ=q=>Object.assign({},q,(N.questions&&(N.questions[q.id]||N.questions[q.n]))||{});
+const lvlColor=l=>'var(--'+l+')';const riskKey=r=>['low','medium','high'].includes(r)?r:'unknown';
+const dev=h=>'<span class="dev">'+h+'</span>',ana=h=>'<span class="ana">'+h+'</span>';
+const settledOf=x=>x.status==='answered'||x.answer?'answered':x.level==='tested'?'tested':x.ok?'human':'';
+function badge(txt,c,fill){return '<span class="badge'+(fill?' fill':'')+'" style="--c:'+c+'">'+esc(txt)+'</span>'}
+function settledBadge(x){const s=settledOf(x);if(!s)return'';
+ if(s==='tested')return badge(T().settled+' · '+T().lv.tested,'var(--tested)',true);
+ if(s==='answered')return badge(T().answered,'var(--ok)',true);
+ return badge(T().humanOk+' '+x.ok,'var(--read)')+' <span class="meta">'+esc(T().aim)+'</span>'}
 
-function tabs(){const n=document.getElementById('tabs');n.innerHTML='';
- TABS.forEach(([k,l,c])=>{const b=document.createElement('button');b.className=k===tab?'on':'';b.innerHTML=l+' <span class="n">'+c+'</span>';b.onclick=()=>{tab=k;render()};n.appendChild(b)})}
+// ---- shell
+function shell(){document.documentElement.lang=lang;document.body.className='lv-'+level;
+ document.getElementById('ttl').textContent=T().title;document.getElementById('gen').textContent='· '+D.generated;
+ document.getElementById('export').textContent=T().export;
+ const l=document.getElementById('lvl');l.innerHTML=['business','analyst','developer'].map(k=>'<option value="'+k+'"'+(k===level?' selected':'')+'>'+esc(T().levels[k])+'</option>').join('');
+ document.getElementById('lang').value=lang;
+ const cnt={overview:'',system:D.contexts.length,clarity:'',questions:D.questions.filter(q=>q.status==='open'&&q.focus).length,data:D.dbml.tables.length,hotspots:D.hotspots.length,slices:D.slices.length,gaps:'',evidence:D.evidence.length};
+ const n=document.getElementById('tabs');n.innerHTML='';TABK.forEach(k=>{const b=document.createElement('button');b.className=k===tab?'on':'';b.innerHTML=esc(T().tabs[k])+' <span class="n">'+esc(cnt[k])+'</span>';b.onclick=()=>{tab=k;render()};n.appendChild(b)})}
+document.getElementById('lang').onchange=e=>{lang=e.target.value;render()};
+document.getElementById('lvl').onchange=e=>{level=e.target.value;render()};
 
-// ok / wrong / answer controls for one item; kind selects the verdict record shape
-function controls(id,placeholder){
- const v=V[id]||{};
- return '<div class="act"><button data-v="ok" class="'+(v.verdict==='ok'?'sel':'')+'">ok</button><button data-v="wrong" class="'+(v.verdict==='wrong'?'sel':'')+'">wrong</button><input placeholder="'+placeholder+'" value="'+esc(v.answer||'')+'"></div>'}
-function wire(el,id){
- el.querySelectorAll('.act button').forEach(b=>b.onclick=()=>{const c=slot(id);c.verdict=c.verdict===b.dataset.v?undefined:b.dataset.v;render()});
- const i=el.querySelector('.act input');if(i)i.onchange=e=>{slot(id).answer=e.target.value}}
+// ---- common blocks
+function banner(){return '<div class="banner">'+(D.focus?'<b>'+esc(T().focus)+':</b> '+esc(D.focus.name)+(D.focus.context?' <span class="meta">· '+esc(D.focus.context)+'</span>':'')+(D.focus.goal?'<div class="lead" style="margin:4px 0 0">'+esc(D.focus.goal)+'</div>':''):esc(T().whole))+'</div>'}
+function controls(id,ph){const v=V[id]||{};return '<div class="act"><button data-v="ok" class="'+(v.verdict==='ok'?'sel':'')+'">'+esc(T().ok)+'</button><button data-v="wrong" class="'+(v.verdict==='wrong'?'sel':'')+'">'+esc(T().wrong)+'</button><input placeholder="'+esc(ph)+'" value="'+esc(v.answer||'')+'"></div>'}
+function wire(el,id){el.querySelectorAll('.act button').forEach(b=>b.onclick=()=>{const c=slot(id);c.verdict=c.verdict===b.dataset.v?undefined:b.dataset.v;const y=window.scrollY;render();window.scrollTo(0,y)});
+ const i=el.querySelector('.act input');if(i)i.onchange=e=>{slot(id).answer=e.target.value};
+ const t=el.querySelector('.top');if(t)t.onclick=()=>{openIds.has(id)?openIds.delete(id):openIds.add(id);el.classList.toggle('open');drawMermaid(el)}}
+function legend(){return '<div class="legend">'+LV.map(l=>'<span style="--c:'+lvlColor(l)+'" title="'+esc(T().lvx[l])+'">'+esc(T().lv[l])+'</span>').join('')+'</div>'}
+function mm(src,cls){const id='mm'+(++mmN);mmSrc[id]=src;return '<div class="mermaid '+(cls||'')+'" id="'+id+'" data-mm="'+id+'"></div>'}
+let mmN=0;const mmSrc={};let mmUid=0;
+async function drawMermaid(root){if(typeof mermaid==='undefined')return;
+ const dark=matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches;
+ mermaid.initialize({startOnLoad:false,securityLevel:'strict',theme:'base',flowchart:{htmlLabels:true,curve:'basis'},themeVariables:{darkMode:!!dark,background:cssv('--panel'),primaryColor:cssv('--panel'),primaryTextColor:cssv('--fg'),primaryBorderColor:cssv('--line'),lineColor:cssv('--dim'),secondaryColor:cssv('--bg'),tertiaryColor:cssv('--bg'),fontFamily:'Manrope,Segoe UI,system-ui,sans-serif',fontSize:'14px'}});
+ for(const n of root.querySelectorAll('.mermaid[data-mm]')){if(n.dataset.done||n.closest('.item:not(.open)'))continue;const src=mmSrc[n.dataset.mm];if(!src)continue;
+  try{const r=await mermaid.render('mr'+(++mmUid),src);n.innerHTML=r.svg;n.dataset.done='1'}catch(e){n.innerHTML='<pre class="err">'+esc(src)+'</pre>';n.dataset.done='1'}}}
+const q2=s=>String(s||'').replace(/["\n\r]/g,' ').replace(/[<>]/g,'').slice(0,46);
+const mid=s=>String(s).replace(/[^A-Za-z0-9_]/g,'_');
 
-function renderMap(){
- const C=D.contexts;if(!C.length){view.innerHTML='<p class="empty">No Contexts found in the Map. Run /codebase-modernization:map.</p>';return}
- const W=900,H=560,cx=W/2,cy=H/2,R=Math.min(W,H)/2-90,max=Math.max(...C.map(c=>c.size),1);
- const pos={};C.forEach((c,i)=>{const a=2*Math.PI*i/C.length-Math.PI/2;pos[c.name]={x:C.length===1?cx:cx+R*Math.cos(a),y:C.length===1?cy:cy+R*Math.sin(a),r:18+34*Math.sqrt(c.size/max)}});
- let s='<svg class="graph" viewBox="0 0 '+W+' '+H+'"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--dim)"/></marker></defs>';
- C.forEach(c=>c.deps.forEach(d=>{const a=pos[c.name],b=pos[d];if(!b)return;const dx=b.x-a.x,dy=b.y-a.y,l=Math.hypot(dx,dy)||1;
-  s+='<line class="e" x1="'+(a.x+dx/l*a.r)+'" y1="'+(a.y+dy/l*a.r)+'" x2="'+(b.x-dx/l*(b.r+4))+'" y2="'+(b.y-dy/l*(b.r+4))+'" marker-end="url(#ar)"/>'}));
- C.forEach(c=>{const p=pos[c.name],k='var(--'+(['low','medium','high'].includes(c.risk)?c.risk:'unknown')+')',v=V[c.id]||{};
-  s+='<g><title>'+esc(c.name+' — '+c.purpose+' ('+Math.round(c.size)+' lines, risk '+(c.risk||'?')+')')+'</title><circle cx="'+p.x+'" cy="'+p.y+'" r="'+p.r+'" fill="'+k+'" fill-opacity=".25" stroke="'+(v.verdict==='wrong'?'var(--bad)':v.verdict==='ok'?'var(--ok)':k)+'" stroke-width="3"/><text x="'+p.x+'" y="'+(p.y+p.r+15)+'" text-anchor="middle">'+esc(c.name)+'</text></g>'});
- s+='</svg><p class="meta">Circle size = lines of code, colour = risk (green low, amber medium, red high), arrow = depends on.</p><h2>Contexts</h2>';
- view.innerHTML=s;
- C.forEach(c=>{const d=document.createElement('div');d.className='item '+((V[c.id]||{}).verdict||'');d.style.setProperty('--c','var(--'+(['low','medium','high'].includes(c.risk)?c.risk:'unknown')+')');
-  d.innerHTML='<div class="top"><span class="lvl">'+esc(c.risk||'risk ?')+'</span><span class="st"><b>'+esc(c.name)+'</b> — '+esc(c.purpose)+'</span></div><div class="meta">'+Math.round(c.size)+' lines · depends on: '+esc(c.deps.join(', ')||'none')+(c.entry?' · entry: '+esc(c.entry):'')+'</div>'+controls(c.id,'correction');
-  wire(d,c.id);view.appendChild(d)})}
+// ---- overview
+function renderOverview(){
+ const Q=D.questions.filter(q=>q.focus),open=Q.filter(q=>q.status==='open'),bl=open.filter(q=>q.blocks==='yes'),E=D.evidence.filter(e=>e.focus);
+ const sh=LV.map(l=>({l,n:E.filter(e=>e.level===l).length}));
+ let h=banner()+'<p class="lead">'+esc(N.intro||T().ovIntro)+'</p><div class="cards">'+
+  '<div class="stat"><b>'+D.contexts.length+'</b><span>'+esc(T().stCtx)+'</span></div><div class="stat"><b>'+open.length+'</b><span>'+esc(T().stQ)+'</span></div><div class="stat"><b style="color:var(--bad)">'+bl.length+'</b><span>'+esc(T().stBlock)+'</span></div><div class="stat"><b>'+D.slices.length+'</b><span>'+esc(T().stSlices)+'</span></div><div class="stat"><b>'+E.length+'</b><span>'+esc(T().stStmt)+'</span></div></div>'+
+  '<h2>'+esc(T().ovLegend)+'</h2><div class="stack" style="height:20px">'+sh.filter(s=>s.n).map(s=>'<i style="width:'+(100*s.n/Math.max(E.length,1))+'%;background:'+lvlColor(s.l)+'" title="'+esc(T().lv[s.l]+': '+s.n)+'"></i>').join('')+'</div>'+legend()+
+  '<p class="meta">'+esc(T().ovHuman)+'</p><h2>'+esc(T().ovStart)+'</h2>';
+ view.innerHTML=h;
+ if(!bl.length){view.insertAdjacentHTML('beforeend','<p class="empty">'+esc(T().ovNone)+'</p>')}
+ bl.slice(0,6).forEach(q=>view.appendChild(questionCard(q)));
+ if(bl.length>6){const b=document.createElement('button');b.textContent=T().tabs.questions+' ('+bl.length+')';b.onclick=()=>{tab='questions';qFilter.mode='blocking';render()};view.appendChild(b)}}
 
-let dq='';
-function renderData(){
- const B=D.dbml;if(!B.tables.length){view.innerHTML='<p class="empty">No data model found. Run /ship-of-theseus:document for the Reference, or generate the .dbml first.</p>';return}
- const owners=[...new Set(B.tables.map(t=>t.owner).filter(Boolean))],pal=['var(--read)','var(--inferred)','var(--tested)','var(--to-confirm)','var(--untagged)'];
- const oc=o=>o?pal[owners.indexOf(o)%pal.length]:'var(--line)';
- view.innerHTML='<p class="meta">'+(D.dbmlSource?'Source: '+esc(D.dbmlSource)+' · ':'')+B.tables.length+' tables, '+B.refs.length+' relations. Rendered locally from the .dbml.</p><input class="q" id="dq" placeholder="filter tables or columns" value="'+esc(dq)+'"><div class="bar">'+owners.map(o=>'<span class="chip" style="--c:'+oc(o)+'">'+esc(o)+'</span>').join('')+'</div><div class="tgrid" id="tg"></div>';
- const g=document.getElementById('tg'),qs=dq.toLowerCase();
- document.getElementById('dq').oninput=e=>{dq=e.target.value;renderData();const i=document.getElementById('dq');i.focus();i.setSelectionRange(dq.length,dq.length)};
- B.tables.filter(t=>!qs||t.name.toLowerCase().includes(qs)||t.columns.some(c=>c.name.toLowerCase().includes(qs))).forEach(t=>{
-  const out=B.refs.filter(r=>r.from===t.name),inn=B.refs.filter(r=>r.to===t.name),v=V[t.id]||{},d=document.createElement('div');
-  d.className='tbl item '+(v.verdict||'');d.style.setProperty('--c',oc(t.owner));
-  d.innerHTML='<b>'+esc(t.name)+'</b>'+(t.owner?' <span class="t">· '+esc(t.owner)+'</span>':'')+t.columns.map(c=>'<div class="col"><span>'+(c.pk?'<span class="k">pk</span> ':'')+esc(c.name)+'</span><span class="t">'+esc(c.type)+(c.notnull?' · not null':'')+(c.unique?' · unique':'')+'</span></div>').join('')+
-   (out.length||inn.length?'<div class="meta">'+out.map(r=>'→ '+esc(r.to)+' ('+esc(r.fromCol)+')').concat(inn.map(r=>'← '+esc(r.from)+' ('+esc(r.toCol)+')')).join('<br>')+'</div>':'')+controls(t.id,'correction');
-  wire(d,t.id);g.appendChild(d)})}
+// ---- system map
+function renderSystem(){
+ const C=D.contexts.filter(c=>c.focus||!D.focus||D.contexts.some(f=>f.focus&&(f.deps.includes(c.name)||c.deps.includes(f.name))));
+ if(!C.length){view.innerHTML=banner()+'<p class="empty">'+esc(T().sysNone)+'</p>';return}
+ const max=Math.max(...C.map(c=>c.size),1),ext={},edges=[],unclear=[];let j=0;
+ let s='flowchart LR\n';
+ C.forEach((c,i)=>{c.mid='c'+i;s+=' '+c.mid+'["'+q2(c.name)+'<br/>'+Math.round(c.size/1000)+'k '+q2(T().sysSize)+'"]:::'+riskKey(c.risk)+(D.focus&&!c.focus?'':'')+'\n'});
+ C.forEach(c=>c.deps.forEach(d=>{const t=C.find(x=>x.name===d);if(t)edges.push(' '+c.mid+' --> '+t.mid)}));
+ C.filter(c=>c.focus||!D.focus).forEach(c=>(D.profiles[c.name]?.integrations||[]).slice(0,12).forEach(it=>{
+  const k=it.system.toLowerCase();if(!ext[k]){ext[k]={id:'e'+(j++),name:it.system};s+=' '+ext[k].id+'[("'+q2(it.system)+'")]:::ext\n'}
+  const sure=it.level==='tested'||it.level==='read',lab=q2(it.protocol||it.direction||'');
+  edges.push(' '+c.mid+(sure?' -- "'+lab+'" --> ':' -. "'+lab+'" .-> ')+ext[k].id);if(!sure)unclear.push({ctx:c.name,sys:it.system,level:it.level,proto:it.protocol})}));
+ s+=edges.join('\n')+'\n';
+ const col=n=>cssv(n);
+ s+=' classDef low stroke:'+col('--low')+',stroke-width:3px\n classDef medium stroke:'+col('--medium')+',stroke-width:3px\n classDef high stroke:'+col('--high')+',stroke-width:3px\n classDef unknown stroke:'+col('--unknown')+',stroke-width:2px\n classDef ext stroke:'+col('--ext')+',stroke-dasharray:3 3\n';
+ view.innerHTML=banner()+'<h2>'+esc(T().sysTitle)+'</h2><p class="lead">'+esc(T().sysLead)+'</p><div class="legend"><span style="--c:var(--low)">'+esc(T().risk.low)+'</span><span style="--c:var(--medium)">'+esc(T().risk.medium)+'</span><span style="--c:var(--high)">'+esc(T().risk.high)+'</span></div>'+mm(s)+
+  '<h2>'+esc(T().sysUnclear)+' ('+unclear.length+')</h2>'+unclear.slice(0,40).map(u=>'<div class="item" style="--c:'+lvlColor(u.level)+'"><span class="lvl">'+esc(T().lv[u.level])+'</span> <b>'+esc(u.ctx)+'</b> → '+esc(u.sys)+' '+dev('<span class="meta">'+esc(u.proto)+'</span>')+'</div>').join('');
+ drawMermaid(view)}
 
+// ---- clarity
+function renderClarity(){
+ const rows=D.contexts.map(c=>{const E=D.evidence.filter(e=>e.context===c.name),n={};LV.forEach(l=>n[l]=E.filter(e=>e.level===l).length);return{c,E,n,q:D.questions.filter(q=>q.status==='open'&&(q.context===c.name||(q.where||'').toLowerCase().includes((c.profile||'~').split('/').pop().replace('.md',''))))}}).sort((a,b)=>(b.c.focus-a.c.focus)||(b.q.length-a.q.length));
+ view.innerHTML=banner()+'<h2>'+esc(T().clTitle)+'</h2><p class="lead">'+esc(T().clLead)+'</p>'+legend()+(rows.length?'':'<p class="empty">'+esc(T().sysNone)+'</p>');
+ rows.forEach(r=>{const d=document.createElement('div');d.className='row'+(D.focus&&!r.c.focus?' dim':'');const tot=Math.max(r.E.length,1),bq=r.q.filter(q=>q.blocks==='yes').length;
+  d.innerHTML='<div><b>'+esc(r.c.name)+'</b><div class="meta">'+esc(T().risk[riskKey(r.c.risk)])+'</div></div><div class="stack" title="'+esc(r.E.length+' '+T().statements)+'">'+LV.filter(l=>r.n[l]).map(l=>'<i style="width:'+(100*r.n[l]/tot)+'%;background:'+lvlColor(l)+'" title="'+esc(T().lv[l]+': '+r.n[l])+'"></i>').join('')+'</div><div class="pin" title="'+esc(T().stQ)+'">❓ '+r.q.length+(bq?' <span style="color:var(--bad)">('+bq+')</span>':'')+'</div>';
+  d.querySelector('.pin').onclick=()=>{tab='questions';qFilter={mode:'all',ctx:r.c.name,text:''};render()};view.appendChild(d)})}
+
+// ---- questions
+function questionCard(q0){const q=NQ(q0),id=q.id,v=V[id]||{},d=document.createElement('div');
+ const isBl=q.blocks==='yes';d.className='item'+(v.verdict?' '+v.verdict:'')+(openIds.has(id)?' open':'')+(q.focus?'':' dim');d.style.setProperty('--c',isBl&&q.status==='open'?'var(--bad)':q.status==='answered'?'var(--ok)':'var(--line)');
+ const f=(k,t,h)=>h?'<div class="field"><b>'+esc(t)+'</b>'+h+'</div>':'';
+ const opts=(q.options||[]).map(o=>'<div class="opt" data-o="'+esc(o.key)+'"><b>'+esc(o.key)+'</b><span>'+esc(o.text)+(o.consequence?' <span class="meta">→ '+esc(o.consequence)+'</span>':'')+'</span></div>').join('');
+ const found=q.found?dev(esc(q.found)):'';
+ const any=q.why||q.found||q.depends||opts||q.diagram||q.owner;
+ d.innerHTML='<div class="top"><span class="st">'+(q.n?'<span class="meta">#'+esc(q.n)+'</span> ':'')+esc(q.question)+'</span>'+(isBl?badge(T().blocking,'var(--bad)',true):'')+' '+settledBadge(q)+'</div><div class="body">'+
+  f('why',T().whyAsked,esc(q.why))+f('found',T().codeShows,found?'<div class="refs">'+found+'</div>':'')+f('dep',T().dependsOn,esc(q.depends||(isBl?q.blocksWhat:'')))+f('opt',T().options,opts)+f('who',T().who,esc(q.owner))+
+  (q.diagram?'<div class="field"><b>'+esc(T().sketch)+'</b>'+mm(q.diagram,'small')+'</div>':'')+(any?'':'<p class="meta">'+esc(T().missing)+'</p>')+
+  (q.answer?'<div class="field"><b>'+esc(T().answered)+'</b>'+esc(q.answer)+' <span class="meta">'+esc(q.answered)+'</span></div>':'')+
+  controls(id,T().answer)+'</div>';
+ d.querySelectorAll('.opt').forEach(o=>o.onclick=()=>{slot(id).answer=o.dataset.o+': '+o.textContent.replace(/^\S+/,'').split('→')[0].trim();slot(id).verdict=undefined;const y=window.scrollY;render();window.scrollTo(0,y)});
+ wire(d,id);return d}
 function renderQuestions(){
- const Q=D.questions;if(!Q.length){view.innerHTML='<p class="empty">No Open Questions recorded.</p>';return}
- view.innerHTML='<div class="cols"><div class="col" id="qo"><h3>Open</h3></div><div class="col" id="qa"><h3>Answered</h3></div></div>';
- Q.forEach(q=>{const v=V[q.id]||{},ans=v.answer||q.answer,d=document.createElement('div');d.className='item '+(v.verdict||'');
-  d.innerHTML='<div class="st">'+(q.n?'#'+esc(q.n)+' ':'')+esc(q.question)+'</div><div class="meta">'+esc([q.by&&'raised by '+q.by,q.where&&'matters at '+q.where,q.owner&&'owner '+q.owner].filter(Boolean).join(' · '))+'</div>'+
-   (q.answer&&!v.answer?'<div class="meta">answer on file: '+esc(q.answer)+'</div>':'')+controls(q.id,'your answer');
-  wire(d,q.id);document.getElementById(ans?'qa':'qo').appendChild(d)})}
+ const all=D.questions;let Q=all.slice();
+ if(qFilter.mode==='blocking')Q=Q.filter(q=>q.blocks==='yes'&&q.status==='open');else if(qFilter.mode==='open')Q=Q.filter(q=>q.status==='open');else if(qFilter.mode==='answered')Q=Q.filter(q=>q.status==='answered');
+ if(qFilter.ctx)Q=Q.filter(q=>q.context===qFilter.ctx||(q.where||'').toLowerCase().includes(((D.contexts.find(c=>c.name===qFilter.ctx)||{}).profile||'~').split('/').pop().replace('.md','')));
+ if(qFilter.text)Q=Q.filter(q=>(q.question+' '+q.why+' '+q.where).toLowerCase().includes(qFilter.text.toLowerCase()));
+ Q.sort((a,b)=>(b.focus-a.focus)||((b.blocks==='yes'&&b.status==='open')-(a.blocks==='yes'&&a.status==='open'))||a.idx-b.idx);
+ view.innerHTML=banner()+'<h2>'+esc(T().qTitle)+'</h2><p class="lead">'+esc(T().qLead)+'</p><div class="bar" id="qb"></div><input class="q" id="qs" placeholder="'+esc(T().qFilter)+'" value="'+esc(qFilter.text)+'"><div id="ql"></div>';
+ const b=document.getElementById('qb');
+ [['all',T().qAll],['blocking',T().blocking],['open',T().open],['answered',T().answered]].forEach(([k,l])=>{const x=document.createElement('button');x.className='chip'+(qFilter.mode===k?'':' off');x.textContent=l;x.onclick=()=>{qFilter.mode=k;render()};b.appendChild(x)});
+ if(qFilter.ctx){const x=document.createElement('button');x.textContent='✕ '+qFilter.ctx;x.onclick=()=>{qFilter.ctx='';render()};b.appendChild(x)}
+ document.getElementById('qs').onchange=e=>{qFilter.text=e.target.value;render()};
+ const l=document.getElementById('ql');if(!Q.length)l.innerHTML='<p class="empty">'+esc(T().qNone)+'</p>';
+ let out=false;Q.slice(0,150).forEach(q=>{if(D.focus&&!q.focus&&!out){out=true;l.insertAdjacentHTML('beforeend','<h2>'+esc(T().outside)+'</h2>')}l.appendChild(questionCard(q))});
+ drawMermaid(l)}
 
+// ---- data model
+function renderData(){
+ const B=D.dbml;if(!B.tables.length){view.innerHTML=banner()+'<p class="empty">'+esc(T().dNone)+'</p>';return}
+ const qs=dq.toLowerCase(),T2=B.tables.filter(t=>(!D.focus||t.focus)&&(!qs||t.name.toLowerCase().includes(qs)||t.columns.some(c=>c.name.toLowerCase().includes(qs))));
+ const set=new Set(T2.map(t=>t.name));let er='erDiagram\n';
+ T2.slice(0,30).forEach(t=>{er+=' '+mid(t.name)+' {\n'+t.columns.slice(0,10).map(c=>'  '+mid(c.type.replace(/\(.*\)/,'')||'x')+' '+mid(c.name)+(c.pk?' PK':'')).join('\n')+'\n }\n'});
+ B.refs.filter(r=>set.has(r.from)&&set.has(r.to)).slice(0,60).forEach(r=>{er+=' '+mid(r.to)+' ||--o{ '+mid(r.from)+' : "'+q2(r.fromCol)+'"\n'});
+ const owners=[...new Set(B.tables.map(t=>t.owner).filter(Boolean))],pal=['var(--read)','var(--inferred)','var(--tested)','var(--to-confirm)','var(--untagged)'],oc=o=>o?pal[owners.indexOf(o)%pal.length]:'var(--line)';
+ view.innerHTML=banner()+'<h2>'+esc(T().dTitle)+'</h2><p class="lead">'+esc(T().dLead)+(D.dbmlSource?' '+esc(T().dSource)+': '+esc(D.dbmlSource):'')+'</p><input class="q" id="dq" placeholder="'+esc(T().dFilter)+'" value="'+esc(dq)+'">'+(T2.length?mm(er):'')+'<div class="bar">'+owners.map(o=>'<span class="badge" style="--c:'+oc(o)+'">'+esc(o)+'</span>').join('')+'</div><div class="tgrid" id="tg"></div>';
+ document.getElementById('dq').onchange=e=>{dq=e.target.value;render()};
+ const g=document.getElementById('tg');
+ T2.forEach(t=>{const out=B.refs.filter(r=>r.from===t.name),inn=B.refs.filter(r=>r.to===t.name),v=V[t.id]||{},d=document.createElement('div');
+  d.className='item tbl'+(v.verdict?' '+v.verdict:'')+(openIds.has(t.id)?' open':'');d.style.setProperty('--c',oc(t.owner));
+  d.innerHTML='<div class="top"><span class="st"><b>'+esc(t.name)+'</b>'+(t.owner?' <span class="meta">· '+esc(t.owner)+'</span>':'')+'</span><span class="meta">'+t.columns.length+'</span></div><div class="body">'+t.columns.map(c=>'<div class="col"><span>'+(c.pk?'<span class="k">pk</span> ':'')+esc(c.name)+'</span><span class="t">'+esc(c.type)+(c.notnull?' · not null':'')+(c.unique?' · unique':'')+'</span></div>').join('')+(out.length||inn.length?'<div class="meta">'+out.map(r=>'→ '+esc(r.to)+' ('+esc(r.fromCol)+')').concat(inn.map(r=>'← '+esc(r.from)+' ('+esc(r.toCol)+')')).join('<br>')+'</div>':'')+controls(t.id,T().correction)+'</div>';
+  wire(d,t.id);g.appendChild(d)});
+ drawMermaid(view)}
+
+// ---- hotspots (treemap)
+function lay(items,x,y,w,h,out){if(!items.length)return;if(items.length===1){out.push({it:items[0],x,y,w,h});return}
+ const tot=items.reduce((a,b)=>a+b.v,0);let acc=0,k=0;while(k<items.length-1&&acc+items[k].v<tot/2){acc+=items[k].v;k++}if(k===0)k=1;acc=items.slice(0,k).reduce((a,b)=>a+b.v,0);
+ if(w>=h){const w1=w*acc/tot;lay(items.slice(0,k),x,y,w1,h,out);lay(items.slice(k),x+w1,y,w-w1,h,out)}else{const h1=h*acc/tot;lay(items.slice(0,k),x,y,w,h1,out);lay(items.slice(k),x,y+h1,w,h-h1,out)}}
+function renderHotspots(){
+ const H=D.hotspots;if(!H.length){view.innerHTML=banner()+'<p class="empty">'+esc(T().hNone)+'</p>';return}
+ const items=H.map(h=>({...h,v:Math.max(h.lines,1)})).sort((a,b)=>b.v-a.v),maxc=Math.max(...H.map(h=>h.commits),1),W=1000,Hh=520,r=[];lay(items,0,0,W,Hh,r);
+ let s='<svg class="tm" viewBox="0 0 '+W+' '+Hh+'" style="width:100%;height:auto;border:1px solid var(--line);border-radius:4px">';
+ r.forEach(b=>{const t=b.it.commits/maxc,fill='hsl('+Math.round(45-45*t)+',75%,'+Math.round(46-8*t)+'%)',nm=b.it.file.split('/').pop();
+  s+='<g><title>'+esc(b.it.file+' · '+b.it.lines+' '+T().sysSize+' · '+b.it.commits+' '+T().hCommits)+'</title><rect x="'+b.x+'" y="'+b.y+'" width="'+b.w+'" height="'+b.h+'" fill="'+fill+'" stroke="'+(b.it.focus?'#fff':'var(--panel)')+'" stroke-width="'+(b.it.focus&&D.focus?4:1.5)+'" opacity="'+(D.focus&&!b.it.focus?.45:1)+'"/>'+(b.w>90&&b.h>30?'<text x="'+(b.x+6)+'" y="'+(b.y+16)+'">'+esc(nm.slice(0,Math.floor(b.w/7)))+'</text><text x="'+(b.x+6)+'" y="'+(b.y+30)+'">'+b.it.lines+' · '+b.it.commits+'</text>':'')+'</g>'});
+ view.innerHTML=banner()+'<h2>'+esc(T().hTitle)+'</h2><p class="lead">'+esc(T().hLead)+'</p>'+s+'</svg>'}
+
+// ---- slices
+function readiness(sl){
+ const q=D.questions.filter(x=>x.slice===sl.slug&&x.status==='open'&&x.blocks==='yes').length;
+ const needF=sl.seams.filter(s=>!/^n\/?a$/i.test(s.fixture)),okF=needF.filter(s=>s.fixture&&!/(to be|none|missing|\?|tbd|not yet)/i.test(s.fixture)).length;
+ const checks=[
+  {k:'rScope',ok:sl.tokens.length>0&&!!sl.goal,txt:sl.tokens.length+''},
+  {k:'rSeams',ok:sl.seams.length>0,txt:sl.seams.length+''},
+  {k:'rFix',ok:needF.length>0&&okF===needF.length||needF.length===0&&sl.seams.length>0,txt:okF+' / '+needF.length},
+  {k:'rRules',ok:sl.rules.length>0,txt:sl.rules.length+''},
+  {k:'rTests',ok:sl.tests.length>0&&sl.tests.every(t=>/green|pass|ok/.test(t.status)),txt:sl.tests.length+''},
+  {k:'rQ',ok:q===0,txt:q+''}];
+ const next=!checks[0].ok?'nextScope':q?'nextQ':!checks[2].ok?'nextFix':!checks[4].ok?'nextChar':['characterized'].includes(sl.status)?'nextRef':'nextDone';
+ return{checks,next,q}}
 function renderSlices(){
- const S=D.slices;if(!S.length){view.innerHTML='<p class="empty">No Slices registered yet. Run /codebase-modernization:mise-en-place.</p>';return}
- const order=['candidate','shaped','characterized','refactored','distilled','done','parked'];
- view.innerHTML='<div class="cols">'+order.map(s=>'<div class="col"><h3>'+s+' ('+S.filter(x=>x.status===s).length+')</h3>'+S.filter(x=>x.status===s).map(x=>'<div class="card"><b>'+esc(x.name)+'</b><div class="meta">'+esc(x.context+(x.spec?' · '+x.spec:''))+'</div></div>').join('')+'</div>').join('')+'</div>'}
+ const S=D.slices;if(!S.length){view.innerHTML=banner()+'<p class="empty">'+esc(T().sNone)+'</p>';return}
+ view.innerHTML=banner()+'<h2>'+esc(T().sTitle)+'</h2><p class="lead">'+esc(T().sLead)+'</p>';
+ S.filter(s=>!D.focus||s.slug===D.focus.slug).forEach(sl=>{const r=readiness(sl),d=document.createElement('div');d.className='item open';d.style.setProperty('--c','var(--brand)');
+  let f='flowchart LR\n';const names=['rScope','rSeams','rFix','rRules','rTests','rQ'];
+  r.checks.forEach((c,i)=>{f+=' n'+i+'["'+q2(T()[c.k])+'<br/>'+c.txt+'"]:::'+(c.ok?'ok':'todo')+'\n'});f+=' n0 --> n1 --> n2 --> n3 --> n4\n n5 --> n4\n classDef ok stroke:'+cssv('--ok')+',stroke-width:3px\n classDef todo stroke:'+cssv('--bad')+',stroke-dasharray:4 3,stroke-width:2px\n';
+  d.innerHTML='<div class="top"><span class="st"><b>'+esc(sl.name)+'</b> <span class="meta">· '+esc(sl.context)+'</span></span>'+badge(sl.status,'var(--brand)')+'</div>'+
+   '<div style="margin-top:8px">'+r.checks.map(c=>'<div class="check"><span class="dot" style="--c:'+(c.ok?'var(--ok)':'var(--bad)')+'"></span><span>'+esc(T()[c.k])+'</span><span class="meta">'+esc(c.txt)+'</span></div>').join('')+'</div>'+mm(f,'small')+'<p><b>'+esc(T().rNext)+':</b> '+esc(T()[r.next])+'</p>';
+  view.appendChild(d)});
+ const board=['candidate','shaped','characterized','refactored','distilled','done','parked'];
+ view.insertAdjacentHTML('beforeend','<h2>'+esc(T().stSlices)+'</h2><div class="cols">'+board.map(s=>'<div class="col"><h3>'+s+' ('+S.filter(x=>x.status===s).length+')</h3>'+S.filter(x=>x.status===s).map(x=>'<div class="card"><b>'+esc(x.name)+'</b><div class="meta">'+esc(x.context+(x.spec?' · '+x.spec:''))+'</div></div>').join('')+'</div>').join('')+'</div>');
+ drawMermaid(view)}
 
+// ---- gap matrix
+let gapSel=null;
+function renderGaps(){
+ const P={};D.contexts.forEach(c=>(D.profiles[c.name]?.gaps||[]).forEach(g=>{const k=g.principle.toLowerCase().split(/[(:,]/)[0].trim();P[k]=P[k]||g.principle.split(/[(:,]/)[0].trim()}));
+ const keys=Object.keys(P);if(!keys.length){view.innerHTML=banner()+'<p class="empty">'+esc(T().gNone)+'</p>';return}
+ const none=g=>!g.gap||/^(none|no gap|—|-|n\/?a)\b/i.test(g.gap);
+ let h=banner()+'<h2>'+esc(T().gTitle)+'</h2><p class="lead">'+esc(T().gLead)+'</p><div style="overflow:auto"><table class="matrix"><tr><th></th>'+keys.map(k=>'<th>'+esc(P[k])+'</th>').join('')+'</tr>';
+ D.contexts.forEach(c=>{h+='<tr'+(D.focus&&!c.focus?' style="opacity:.5"':'')+'><th>'+esc(c.name)+'</th>';keys.forEach(k=>{const g=(D.profiles[c.name]?.gaps||[]).find(x=>x.principle.toLowerCase().split(/[(:,]/)[0].trim()===k);
+  h+=g?(none(g)?'<td style="color:var(--ok)">✓</td>':'<td class="g" style="--c:'+lvlColor(g.level)+'" data-c="'+esc(c.name)+'" data-k="'+esc(k)+'">●</td>'):'<td class="meta">·</td>'});h+='</tr>'});
+ view.innerHTML=h+'</table></div><div id="gd"></div>';
+ view.querySelectorAll('td.g').forEach(td=>td.onclick=()=>{const g=(D.profiles[td.dataset.c].gaps||[]).find(x=>x.principle.toLowerCase().split(/[(:,]/)[0].trim()===td.dataset.k);
+  document.getElementById('gd').innerHTML='<div class="item" style="--c:'+lvlColor(g.level)+'"><b>'+esc(td.dataset.c)+' · '+esc(g.principle)+'</b><div class="field"><b>state</b>'+esc(g.state)+'</div><div class="field"><b>gap</b>'+esc(g.gap)+'</div></div>'})}
+
+// ---- evidence
 function renderEvidence(){
- const E=D.evidence;if(!E.length){view.innerHTML='<p class="empty">No documents with statements found.</p>';return}
- view.innerHTML='<div class="bar" id="f"></div><div id="l"></div>';const f=document.getElementById('f'),l=document.getElementById('l');
- LV.forEach(k=>{const n=E.filter(i=>i.level===k).length;if(!n)return;const b=document.createElement('button');b.className='chip'+(off.has(k)?' off':'');b.style.setProperty('--c','var(--'+k+')');b.textContent=k+' '+n;b.onclick=()=>{off.has(k)?off.delete(k):off.add(k);render()};f.appendChild(b)});
- let cur='';E.forEach(i=>{if(off.has(i.level))return;if(i.doc!==cur){cur=i.doc;const h=document.createElement('h2');h.textContent=cur;l.appendChild(h)}
-  const v=V[i.id]||{},d=document.createElement('div');d.className='item '+(v.verdict||'');d.style.setProperty('--c','var(--'+i.level+')');d.tabIndex=0;
-  d.innerHTML='<div class="top"><span class="lvl">'+i.level+'</span><span class="st">'+esc(i.statement)+'</span><small>:'+i.line+'</small></div><div class="meta refs">'+(i.refs.length?esc(i.refs.join('  ·  ')):'no code reference')+'</div>'+controls(i.id,'answer / correction');
+ const E=D.evidence;if(!E.length){view.innerHTML=banner()+'<p class="empty">'+esc(T().eNone)+'</p>';return}
+ view.innerHTML=banner()+'<h2>'+esc(T().eTitle)+'</h2><p class="lead">'+esc(T().eLead)+'</p><div class="bar" id="f"></div><div id="l"></div>';
+ const f=document.getElementById('f'),l=document.getElementById('l');
+ LV.forEach(k=>{const n=E.filter(i=>i.level===k).length;if(!n)return;const b=document.createElement('button');b.className='chip'+(off.has(k)?' off':'');b.style.setProperty('--c',lvlColor(k));b.title=T().lvx[k];b.textContent=T().lv[k]+' '+n;b.onclick=()=>{off.has(k)?off.delete(k):off.add(k);render()};f.appendChild(b)});
+ let cur='',out=false;
+ E.filter(i=>!off.has(i.level)).sort((a,b)=>b.focus-a.focus).slice(0,600).forEach(i=>{
+  if(D.focus&&!i.focus&&!out){out=true;l.insertAdjacentHTML('beforeend','<h2>'+esc(T().outside)+'</h2>');cur=''}
+  if(i.doc!==cur){cur=i.doc;const h=document.createElement('h3');h.className='meta';h.textContent=cur;l.appendChild(h)}
+  const v=V[i.id]||{},d=document.createElement('div');d.className='item'+(v.verdict?' '+v.verdict:'')+(openIds.has(i.id)?' open':'')+(i.focus?'':' dim');d.style.setProperty('--c',lvlColor(i.level));
+  d.innerHTML='<div class="top"><span class="lvl">'+esc(T().lv[i.level])+'</span><span class="st">'+esc(i.statement)+'</span>'+settledBadge(i)+'<span class="meta">'+(i.refs.length?i.refs.length+' ↗':'')+'</span></div><div class="body"><div class="field"><b>'+esc(T().lvx[i.level])+'</b></div>'+dev('<div class="refs">'+(i.refs.length?esc(i.refs.join('  ·  ')):esc(T().noRefs))+' <span class="meta">('+esc(i.doc)+':'+i.line+')</span></div>')+controls(i.id,T().correction)+'</div>';
   wire(d,i.id);l.appendChild(d)})}
 
-function render(){tabs();({map:renderMap,data:renderData,questions:renderQuestions,slices:renderSlices,evidence:renderEvidence})[tab]()}
+function render(){shell();({overview:renderOverview,system:renderSystem,clarity:renderClarity,questions:renderQuestions,data:renderData,hotspots:renderHotspots,slices:renderSlices,gaps:renderGaps,evidence:renderEvidence})[tab]()}
 
 document.getElementById('export').onclick=()=>{
- const out={format:'review-verdicts/2',generated:D.generated,verdicts:[]};
- const add=(view,id,rec)=>{const v=V[id];if(v&&(v.verdict||v.answer))out.verdicts.push(Object.assign({view,verdict:v.verdict||null,answer:v.answer||null},rec))};
+ const out={format:'review-verdicts/3',generated:D.generated,lang,level,slice:D.focus?D.focus.slug:null,verdicts:[]};
+ const add=(v,id,rec)=>{const x=V[id];if(x&&(x.verdict||x.answer))out.verdicts.push(Object.assign({view:v,verdict:x.verdict||null,answer:x.answer||null},rec))};
  D.contexts.forEach(c=>add('map',c.id,{doc:c.id.split(':')[0],line:c.line,context:c.name}));
  D.dbml.tables.forEach(t=>add('data-map',t.id,{doc:'data-model.dbml',table:t.name}));
- D.questions.forEach(q=>add('open-questions',q.id,{doc:q.id.split(':')[0],line:+q.id.split(':').pop(),number:q.n,question:q.question}));
+ D.questions.forEach(q=>add('open-questions',q.id,{doc:q.source,line:+q.id.split(':').pop(),number:q.n,question:q.question,blocks:q.blocks}));
  D.evidence.forEach(i=>add('evidence-map',i.id,{doc:i.doc,line:i.line,statement:i.statement,level:i.level}));
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(out,null,2)],{type:'application/json'}));a.download='verdicts.json';a.click()};
+if(window.matchMedia){try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{document.querySelectorAll('.mermaid[data-done]').forEach(n=>delete n.dataset.done);render()})}catch(e){}}
 render();
 </script></body></html>

@@ -27,6 +27,7 @@ export const flows: Record<PluginKey, FlowStep[]> = {
     { id: 'setup', accent: 0, kind: 'main', skills: [{ name: 'setup', plugin: 'cm' }] },
     { id: 'map', accent: 1, kind: 'main', skills: [{ name: 'map', plugin: 'cm' }] },
     { id: 'mise', accent: 2, kind: 'main', skills: [{ name: 'mise-en-place', plugin: 'cm' }] },
+    { id: 'review', accent: 2, kind: 'main', optional: true, skills: [{ name: 'review', plugin: 'cm' }] },
     { id: 'characterize', accent: 3, kind: 'main', gate: true, skills: [{ name: 'characterize', plugin: 'cm' }] },
     { id: 'refactor', accent: 4, kind: 'main', skills: [{ name: 'refactor', plugin: 'cm' }] },
     { id: 'distill', accent: 5, kind: 'main', skills: [{ name: 'distill', plugin: 'ship' }] },

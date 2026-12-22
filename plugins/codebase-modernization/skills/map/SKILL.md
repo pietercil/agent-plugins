@@ -44,7 +44,7 @@ Done when `map-path` and every Context Profile exist, every statement carries an
 - Write Context Profiles to `contexts-path`; keep the Map shallow and link to them.
 - Run the `verifier` agent over the written files (`ship-of-theseus`) and drop or correct every `contradicted` statement.
 - Secrets and security issues found on the way are listed under "Secrets and security findings" with file and line; they are never fixed, never quoted with their values, and never tested against a live system.
-- Questions the code cannot settle go to `docs/modernization/open-questions.md` from [open-questions.md](../../templates/open-questions.md); never guess them.
+- Questions the code cannot settle go to `docs/modernization/open-questions.md` from [open-questions.md](../../templates/open-questions.md); never guess them (one section per question, fields as in the template: `blocks`, `why`, `found`, `depends`, `options`, `owner`).
 - Suggested first Slices are suggestions only; `mise-en-place` decides.
 
 ## 7. Report

@@ -1,0 +1,1 @@
+mermaid 11.17.0 (MIT), from the npm package "mermaid", dist/mermaid.min.js. Inlined into the Review Bundle so the page works offline. Update: npm pack mermaid@<version>, copy dist/mermaid.min.js and LICENSE here, and re-run the review build.

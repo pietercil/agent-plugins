@@ -11,7 +11,7 @@ Pin current behaviour so a refactor can be proven safe. The tests describe what 
 
 Done when you hold the Slice dossier, its Context Profile, `docs/agents/modernization.md` and the row's status.
 
-Read them. No row, or status not `shaped`: tell the user to run `/codebase-modernization:mise-en-place` and stop. Read the safety-gate exceptions; a listed exception for this Slice is noted for step 6.
+Read them. No row, or status not `shaped`: tell the user to run `/codebase-modernization:mise-en-place` and stop. List the Slice's open questions with `blocks: yes`: when any exist, tell the user to settle them with `/codebase-modernization:review <slice>` first and stop; do not start with assumptions. Answered questions and statements marked `<!-- ok: ... -->` are the human's input: pin each as a Characterization Test in step 5, which is how they become `tested`. Read the safety-gate exceptions; a listed exception for this Slice is noted for step 6.
 
 ## 2. Learn the Slice
 
@@ -33,7 +33,7 @@ Follow the Seam rules of `/mattpocock-skills:tdd`: test only at pre-agreed Seams
 
 Done when every Seam has a fixture or recorded response from a human, or an Open Question.
 
-Agents and tests never touch production or any live external system, and never read production data. Ask the user for fixtures, recorded responses and sample inputs; mark where they came from. A missing fixture becomes an Open Question in `open-questions.md` and its Seam stays untested.
+Agents and tests never touch production or any live external system, and never read production data. Ask the user for fixtures, recorded responses and sample inputs; mark where they came from. A missing fixture becomes an Open Question in `open-questions.md` and its Seam stays untested (one section per question, fields as in the template: `blocks`, `why`, `found`, `depends`, `options`, `owner`).
 
 ## 5. Write the tests
 
