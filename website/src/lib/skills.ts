@@ -25,7 +25,7 @@ export async function getSkillRows(lang: Lang): Promise<SkillRow[]> {
       manualOnly: e.data['disable-model-invocation'] === true,
       entryId: e.id,
     }));
-  const order = ['setup', 'document', 'check', 'distill', 'release-notes', 'adopt', 'prune-archive', 'map', 'mise-en-place', 'characterize', 'refactor', 'audit', 'status', 'evolve'];
+  const order = ['setup', 'document', 'check', 'distill', 'release-notes', 'adopt', 'prune-archive', 'map', 'mise-en-place', 'review', 'characterize', 'refactor', 'audit', 'status', 'evolve'];
   real.sort((a, b) => a.plugin.localeCompare(b.plugin) || order.indexOf(a.name) - order.indexOf(b.name));
   const plan: SkillRow[] = planned.skills.map((s) => ({
     plugin: 'cm' as const,

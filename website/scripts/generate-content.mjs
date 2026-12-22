@@ -65,7 +65,7 @@ function dropH1(body) {
     return true;
   }).join('\n');
 }
-const skillOrder = ['setup', 'document', 'check', 'distill', 'release-notes', 'adopt', 'prune-archive', 'map', 'mise-en-place', 'characterize', 'refactor', 'audit', 'evolve', 'status'];
+const skillOrder = ['setup', 'document', 'check', 'distill', 'release-notes', 'adopt', 'prune-archive', 'map', 'mise-en-place', 'review', 'characterize', 'refactor', 'audit', 'evolve', 'status'];
 const realSkills = [];
 for (const plugin of readdirSync(join(repo, 'plugins'))) {
   const dir = join(repo, 'plugins', plugin, 'skills');
