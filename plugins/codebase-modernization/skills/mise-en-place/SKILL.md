@@ -11,7 +11,7 @@ Get exactly ONE Slice ready to work on now, never several and never all up front
 
 Done when you hold `docs/agents/modernization.md`, the Map, the Context Profiles and the Slice Register (or know it does not exist yet).
 
-Read `docs/agents/modernization.md`, `map-path`, `contexts-path`, `slice-register-path` and `docs/modernization/open-questions.md`. Missing `modernization.md`: tell the user to run `/codebase-modernization:setup`. Missing Map: tell the user to run `/codebase-modernization:map`. Stop in both cases.
+Read `docs/agents/modernization.md`, `map-path`, `contexts-path`, `slice-register-path` and `docs/modernization/open-questions.md`. Missing `modernization.md`: tell the user to run `/codebase-modernization:setup`. Missing Map: tell the user to run `/codebase-modernization:map`. Stop in both cases (one section per question, fields as in the template: `blocks`, `why`, `found`, `depends`, `options`, `owner`).
 
 ## 2. Offer suggestions
 
@@ -53,4 +53,4 @@ Done when the user has the next commands and a summary to start them from.
 
 ## 6. Report
 
-Done when the report names the Slice, its Context, the Register row, the dossier path, open questions raised and the next skill: `/codebase-modernization:characterize`.
+Done when the report names the Slice, its Context, the Register row, the dossier path and the open questions raised, and proposes the next step to the user: run `/codebase-modernization:review <slice>` to dig into the open questions with the Review Bundle (diagrams, options per question, readiness checklist), then `/codebase-modernization:characterize`. Offer to start the review right away.

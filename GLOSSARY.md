@@ -90,6 +90,10 @@ _Avoid_: Regression test, unit test
 A place where an external system or dependency can be replaced by a test double without editing the code under test.
 _Avoid_: Mock point, hook
 
+**Human confirmation** (NL: menselijke bevestiging):
+A human's `ok` or answer on a statement or Open Question, recorded as an `ok` marker beside its Evidence Level. It settles the matter for the people involved but is not evidence; the aim is a test that pins it.
+_Avoid_: Verified, approved
+
 ### Living Doc types
 
 **Glossary**:

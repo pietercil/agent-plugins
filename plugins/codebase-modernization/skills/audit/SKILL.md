@@ -29,7 +29,7 @@ Done when each finding sits in the Audit findings section of the scope's Context
 - Secrets and credentials: location and kind only, never the value.
 - Severity reflects impact times likelihood as far as the code shows.
 - Add one-line Slice candidates for `high` and `medium` findings to the Map's "Suggested first Slices". `mise-en-place` decides; nothing enters the Slice Register here.
-- Questions only a human or a running system can answer go to `open-questions.md`.
+- Questions only a human or a running system can answer go to `open-questions.md` (one section per question, fields as in the template: `blocks`, `why`, `found`, `depends`, `options`, `owner`).
 
 ## 4. Report
 

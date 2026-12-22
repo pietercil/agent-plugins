@@ -19,7 +19,7 @@ Done when each figure below is computed from the files, not remembered.
 
 - Slices per status (`candidate`, `shaped`, `characterized`, `refactored`, `distilled`, `done`, `parked`) and the Contexts they sit in.
 - **Blockers:** `shaped` Slices whose gate is `blocked` (missing fixtures or answers), Slices untouched for more than 30 days, `parked` Slices with their reasons.
-- **Open Questions:** count unanswered, oldest first, by owner and by Slice they block.
+- **Open Questions:** count unanswered, oldest first, by owner and by Slice they block; list those with `blocks: yes` first.
 - **Safety-gate exceptions** in force.
 - **Coverage:** Contexts in the Map with no Slice started.
 - `distilled` Slices whose Spec is closed or whose change is merged (read the tracker as `docs/agents/issue-tracker.md` describes): propose `done`.

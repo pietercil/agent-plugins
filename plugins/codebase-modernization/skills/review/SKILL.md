@@ -1,54 +1,92 @@
 ---
 name: review
-description: "Open the Review Bundle: an offline HTML page showing the Map graph, Data map, Open Questions, Slice board and evidence map, where a human marks findings ok, wrong or answered and the verdicts feed back into the docs."
+description: "Open the Review Bundle: an offline HTML page that explains, with diagrams, where clarity is still missing before characterization and refactoring, in your language and at your level. A human marks findings ok, wrong or answered; the verdicts feed back into the docs."
+argument-hint: "[slice]"
 ---
 
 # Review Bundle
 
-The Review Bundle is one self-contained HTML page in `review-path` (default `.modernization/review/`). It needs no network, is gitignored and is never published or committed.
+The Review Bundle is one self-contained HTML page in `review-path` (default `.modernization/review/`). It needs no network, is gitignored and is never published or committed. It is the tool that settles what is unclear before `characterize` and `refactor`.
 
-## 1. Build
+## 1. Choose language, level and focus
+
+Done when you know language, level and scope.
+
+Ask the user with one question each (recommend the first option):
+
+- **Language:** English, Dutch or French. All text you write for the page is in this language.
+- **Level:** `business` (concepts and consequences, no code), `analyst` (functional terms and data, code on click) or `developer` (names, paths and code references visible).
+- **Focus:** a Slice name from the Slice Register, or the whole repository when no Slice exists yet. With an argument or with exactly one active Slice, propose that Slice first.
+
+## 2. Prepare
+
+Done when the settings are read and every open question in focus has its explanation fields.
+
+Read `docs/agents/modernization.md` for the paths; missing: tell the user to run `/codebase-modernization:setup` and stop.
+
+For each open question in focus that lacks `why`, `found`, `depends`, `options`, `owner` or a sketch, read the code around its `where` and complete the missing fields **in the source document** ([open-questions.md template](../../templates/open-questions.md)), with Evidence tags on every code statement and a `blocks` decision. Questions that sit in a dossier or Context Profile as a bullet stay there; give them a section in `open-questions.md` when they need the full explanation, and link the bullet to it.
+
+Then write `<review-path>/narrative.json` so the page speaks the chosen language and level (the script reads it; structure below). It holds your wording only; the facts stay in the documents. Write plain words for `business`, functional words for `analyst`, precise names for `developer`.
+
+## 3. Build
 
 Done when `<review-path>/index.html` exists.
 
-Read `docs/agents/modernization.md` for the paths; missing: tell the user to run `/codebase-modernization:setup` and stop. Run:
+`node ${CLAUDE_PLUGIN_ROOT}/scripts/build-review.mjs --lang <en|nl|fr> --level <business|analyst|developer> [--slice <name>]`
 
-`node ${CLAUDE_PLUGIN_ROOT}/scripts/build-review.mjs` (add `--doc <file>` for further Living Docs whose statements should appear in the evidence map, and `--dbml <path>` when `dbml-path` in `docs/agents/documentation.md` differs from `docs/reference/data-model.dbml`)
+Add `--doc <file>` for further Living Docs whose statements belong in the evidence map, and `--dbml <path>` when `dbml-path` in `docs/agents/documentation.md` differs from `docs/reference/data-model.dbml`. The script prints what each view holds. Check `.gitignore` covers `review-path`; propose the entry when it does not.
 
-The script reads the Map, Context Profiles, Slice Register, dossiers and `open-questions.md` and prints how many items each view holds. A view with no data says what to run first. Check `.gitignore` covers `review-path`; propose the entry when it does not.
+## 4. Hand over
 
-## 2. Hand over
+Done when the user knows where the file is and where to start.
 
-Done when the user knows where the file is and what each tab does.
+Tell the user to open the file from disk and start at **Overview**: it lists the questions that block characterization. The tabs: **System map** (Contexts, outside systems, uncertain connections dotted), **Clarity** (how well each Context is backed, with open questions pinned), **Questions** (every question with why, what the code shows, what depends on it, options with consequences, a sketch), **Data model**, **Hotspots**, **Slices** (readiness checklist and next step), **Target gap**, **Evidence**. In the page the user can switch language and level; the explanations you wrote stay in the language you wrote them in. **Export verdicts.json** saves the decisions; ask where the download landed.
 
-Tell the user to open the file from disk. Tabs: **Map** (Contexts as circles: size = lines, colour = risk, arrows = dependencies), **Data map** (tables, columns, relations and owners from the `.dbml`, rendered locally by the page; filter box), **Open Questions** (open and answered), **Slices** (Slice Register as a board, read-only), **Evidence map** (every statement coloured by Evidence Level, code references on hover). Per item: ok, wrong, or a typed answer. **Export verdicts.json** saves the decisions; ask where the download landed.
-
-## 3. Apply verdicts
+## 5. Apply verdicts
 
 Done when every verdict is applied or listed as not applied. Edits stay uncommitted.
 
-Read the user's `verdicts.json` (format below). Match entries on `doc` plus the statement, question or Context name; `line` may have moved.
+Read `verdicts.json` (format below). Match entries on `doc` plus the statement, question or name; `line` may have moved.
 
-- `open-questions` with an `answer`: write it in the Answer column and today's date in Answered. Then find the `to-confirm` statement it settles (the row's "Where it matters"), rewrite it from the answer, drop its "(to confirm)" mark and run the `verifier` agent on it; keep the `to-confirm` tag when no code backs the answer, because a human's answer is not code.
-- `map` with `wrong` or an `answer`: correct the Context row or Profile from the answer and re-verify. `ok` needs no change.
-- `data-map` with `wrong` or an `answer`: correct the `.dbml` (or its generator input) from the answer; a human answer about the production schema keeps `to-confirm`, because agents never inspect a live database.
-- `evidence-map` with `wrong` or an `answer`: rewrite the statement and re-verify; with `ok` on a `to-confirm` statement keep the tag. For `untagged` statements run the `verifier` and tag them.
+- `open-questions` with an `answer`: write it in the `answer` field with today's date in `answered`, rewrite the `to-confirm` statement it settles, drop its "(to confirm)" mark and add the human marker `<!-- ok: <date> -->` next to its evidence tag. The evidence level stays `to-confirm` when no code backs the answer: a human answer is a stepping stone, and the aim is a unit or integration test (the next `characterize` pins it). Run the `verifier` on the rewritten statement.
+- `ok` on a statement: add `<!-- ok: <date> -->` beside its tag; never change the evidence level.
+- `wrong` or an `answer` on a statement, Context or table: correct it from the answer (for tables: the `.dbml` or its generator input) and run the `verifier`.
+- Answers about the production schema or live behaviour stay `to-confirm`: agents never inspect live systems.
 
-## 4. Report
+## 6. Report
 
-Done when the report lists, per document, what changed and every verdict that could not be applied, with the reason.
+Done when the report lists, per document, what changed and every verdict that could not be applied, with the reason. If the Slice's blocking questions are all answered, name `/codebase-modernization:characterize` as the next step.
+
+## `narrative.json`
+
+```json
+{
+  "intro": "One paragraph on what this page shows for this Slice, in the chosen language and level.",
+  "questions": {
+    "<question id or number>": {
+      "question": "Reworded in plain language",
+      "why": "...", "found": "...", "depends": "...", "owner": "...",
+      "options": [ { "key": "A", "text": "...", "consequence": "..." } ],
+      "diagram": "flowchart LR\n  a[Order arrives] --> b{Where is the doubt?}"
+    }
+  }
+}
+```
+
+Any field present replaces the document's value for that question in the page. `diagram` is Mermaid source.
 
 ## `verdicts.json`
 
 ```json
 {
-  "format": "review-verdicts/2",
-  "generated": "2026-12-14",
+  "format": "review-verdicts/3",
+  "generated": "2026-12-22",
+  "lang": "nl", "level": "analyst", "slice": "assortment-product-group",
   "verdicts": [
-    { "view": "open-questions", "doc": "docs/modernization/open-questions.md", "line": 7, "number": "1", "question": "Is the nightly job still used?", "verdict": null, "answer": "No, retired in 2024." },
+    { "view": "open-questions", "doc": "docs/modernization/open-questions.md", "line": 7, "number": "1", "question": "...", "blocks": "yes", "verdict": null, "answer": "No, retired in 2024." },
     { "view": "map", "doc": "docs/modernization/map.md", "line": 5, "context": "Billing", "verdict": "wrong", "answer": "Depends on Catalog only." },
     { "view": "data-map", "doc": "data-model.dbml", "table": "order_lines", "verdict": "wrong", "answer": "Also has a discount_id column." },
-    { "view": "evidence-map", "doc": "docs/modernization/map.md", "line": 12, "statement": "…", "level": "to-confirm", "verdict": "ok", "answer": null }
+    { "view": "evidence-map", "doc": "docs/modernization/map.md", "line": 12, "statement": "...", "level": "to-confirm", "verdict": "ok", "answer": null }
   ]
 }
 ```
